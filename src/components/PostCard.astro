@@ -1,0 +1,31 @@
+---
+import { u, inkFor, fmt } from '../lib/u';
+const { post, lead = false } = Astro.props;
+const d = post.data;
+const href = d.external ?? u(`/log/${post.id}`);
+const ink = inkFor(d.tile);
+---
+<a class:list={['card', { lead }]} href={href}>
+  {d.cover
+    ? <img class="cov" src={u(d.cover)} alt="" loading="lazy">
+    : <div class="ph" style={`background:${d.tile};color:${ink}`}><span>{d.tileText ?? d.category}</span></div>}
+  <div class="pills"><span class="pill">{d.category}</span>{d.tags.slice(0, 1).map((t) => <span class="pill">{t}</span>)}</div>
+  <h3>{d.title}</h3>
+  {d.external
+    ? <p class="ex" lang="ko">{d.koreanTitle}</p>
+    : d.dek && <p class="ex">{d.dek}</p>}
+  <div class="date">{fmt(d.date)}{d.external && ' · in Korean ↗'}</div>
+</a>
+<style>
+.card{display:block}
+.ph,.cov{border-radius:8px;aspect-ratio:4/3;width:100%}
+.cov{object-fit:cover}
+.ph{display:flex;align-items:flex-end;padding:16px;font:600 clamp(22px,2.6vw,32px)/1 "DM Sans","Noto Sans KR",sans-serif;letter-spacing:-.02em;overflow:hidden}
+.lead .ph,.lead .cov{aspect-ratio:16/8}
+h3{font-size:clamp(20px,1.7vw,23px);line-height:1.2}
+.lead h3{font-size:clamp(28px,3.4vw,42px)}
+.ex{margin:8px 0 10px;color:var(--mute);font-size:16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.lead .ex{font-size:18px}
+.card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media(max-width:560px){.lead .ph,.lead .cov{aspect-ratio:4/3}}
+</style>

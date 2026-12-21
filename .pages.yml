@@ -1,0 +1,27 @@
+# Pages CMS (app.pagescms.org) — the phone-friendly editor for this site.
+media:
+  input: public/images
+  output: /images
+content:
+  - name: posts
+    label: Log
+    type: collection
+    path: src/content/posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, category]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - name: category
+        label: Category
+        type: select
+        options:
+          values: [Smallest Test, MBA → Startup, Three Ecosystems, MBA life, News, Notes]
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: dek, label: "Summary (2–3 lines on the card)", type: text }
+      - { name: cover, label: Cover photo, type: image }
+      - { name: tile, label: "Tile colour if no photo (e.g. #ff5a36)", type: string }
+      - { name: tileText, label: Tile word, type: string }
+      - { name: draft, label: Draft (hide from site), type: boolean }
+      - { name: body, label: Body, type: rich-text }

@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const cats = ['All', ...new Set(posts.map((p) => p.data.category))];
+---
+<Base title="Log — Tube Kim" description="Writing on new ventures, small experiments and what an MBA teaches about startups.">
+<section style="padding-top:clamp(28px,4vw,48px)"><div class="wrap">
+  <h2>Log</h2>
+  <div class="filters" role="group" aria-label="Filter by category">
+    {cats.map((c, i) => <button type="button" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+  </div>
+  <div class="board">
+    {posts.map((p) => <div class="item" data-cat={p.data.category}><PostCard post={p} /></div>)}
+  </div>
+</div></section>
+</Base>
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 32px}
+.filters button{font:500 14px "DM Sans",sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 22px}
+.item[hidden]{display:none}
+</style>
+<script>
+{
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const items = document.querySelectorAll<HTMLElement>('.board .item');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const c = b.dataset.cat;
+    items.forEach((it) => { it.hidden = c !== 'All' && it.dataset.cat !== c; });
+  }));
+}
+</script>

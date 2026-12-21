@@ -1,0 +1,68 @@
+---
+import { u } from '../lib/u';
+interface Props { title: string; description?: string; }
+const { title, description = 'Tube Kim — venture builder and UBC Sauder MBA candidate. I test new business ideas with the smallest possible experiment.' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={new URL(u('/images/hero.jpg'), Astro.site)}>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style is:global>
+:root{color-scheme:light;--bg:#f7f3e8;--card:#fffdf7;--ink:#151412;--mute:#67635a;--rule:#e2dccb;--acc:#ff5a36}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(3vw,16px)}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:28px}
+section{padding-block:clamp(44px,6vw,80px)}
+.pill{display:inline-block;font:600 11px/1 "DM Sans",sans-serif;text-transform:uppercase;border:1px solid var(--ink);border-radius:999px;padding:7px 11px;margin:0 6px 6px 0}
+.pills{margin:14px 0 6px}
+.date{font-size:14px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+.link{font-weight:600;border-bottom:2px solid var(--acc);padding-bottom:2px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:22px}
+.top h2{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header.site{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;min-height:68px}
+.mark{font:500 clamp(22px,2.6vw,28px)/1 "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.mark i{font-style:normal;color:var(--acc)}
+header.site nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:15px;font-weight:500}
+header.site nav a{padding-block:10px}
+header.site nav a:hover{color:var(--acc)}
+header.site .cta{border:1px solid var(--ink);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;text-transform:uppercase}
+header.site .cta:hover{background:var(--ink);color:var(--bg)}
+footer.site{background:var(--acc);color:#111;padding-block:clamp(48px,7vw,96px)}
+footer.site h2{max-width:13em;margin-bottom:28px}
+footer.site .contact{display:flex;flex-wrap:wrap;gap:10px}
+footer.site .contact a{display:inline-block;border:1px solid #111;border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px}
+footer.site .contact a:hover{background:#111;color:var(--acc)}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="mark" href={u('/')}>Tube Kim<i>.</i></a>
+  <nav><a href={u('/log')}>Log</a><a href={u('/#work')}>Work</a><a href={u('/about')}>About</a><a href={u('/#book')}>Book</a><a class="cta" href="#contact">Say hello</a></nav>
+</div></header>
+<slot />
+<footer class="site" id="contact"><div class="wrap">
+  <h2>Building something early-stage? I’d love to hear about it.</h2>
+  <div class="contact">
+    <a href="https://blog.naver.com/kenswood">Korean blog ↗</a>
+  </div>
+  <p style="margin-top:44px;font-size:14px">Vancouver · Helsinki · Seoul</p>
+</div></footer>
+</body>
+</html>
