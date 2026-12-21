@@ -1,7 +1,7 @@
 ---
 import { u } from '../lib/u';
 interface Props { title: string; description?: string; }
-const { title, description = 'Tube Kim — venture builder and UBC Sauder MBA candidate. I test new business ideas with the smallest possible experiment.' } = Astro.props;
+const { title, description = 'Hong-il Kim — I design and run programs, events and communities that help founders move faster.' } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -53,12 +53,12 @@ footer.site .contact a:hover{background:#111;color:var(--acc)}
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="mark" href={u('/')}>Tube Kim<i>.</i></a>
-  <nav><a href={u('/log')}>Log</a><a href={u('/#work')}>Work</a><a href={u('/about')}>About</a><a href={u('/#book')}>Book</a><a class="cta" href="#contact">Say hello</a></nav>
+  <a class="mark" href={u('/')}>Hong-il Kim<i>.</i></a>
+  <nav><a href={u('/log')}>Writing</a><a href={u('/#work')}>Work</a><a href={u('/book')}>Book</a><a href={u('/about')}>About</a><a href={u('/now')}>Now</a><a class="cta" href="#contact">Say hello</a></nav>
 </div></header>
 <slot />
 <footer class="site" id="contact"><div class="wrap">
-  <h2>Building something early-stage? I’d love to hear about it.</h2>
+  <h2>Running a program for founders, or building one? I’d love to hear about it.</h2>
   <div class="contact">
     <a href="https://blog.naver.com/kenswood">Korean blog ↗</a>
   </div>

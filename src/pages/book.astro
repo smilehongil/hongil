@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/u';
+const parts = [
+  ['0', '먼저 읽은 사람들', 'Early readers'],
+  ['1', '일은 탁월하게', 'Do the work excellently'],
+  ['2', '빨리 실패하면서', 'Fail fast'],
+  ['3', '관계는 소중하게', 'Treat relationships with care'],
+  ['4', '내 문제는 고치면서', 'Fix my own problems'],
+  ['5', '함께 일하고 싶은 사람들과', 'With the people I want to work with'],
+];
+---
+<Base title="Sincere About Work — Hong-il Kim" description="『일의 진심』, a working essay by Hong-il Kim, published chapter by chapter.">
+<section><div class="wrap book">
+  <div class="cover" aria-hidden="true"><b>일의<br>진심</b><span>Hong-il Kim · working essay</span></div>
+  <div>
+    <div class="pills"><span class="pill">Book</span><span class="pill">2024</span></div>
+    <h1>Sincere About Work</h1>
+    <p class="date">『일의 진심』 · a working essay in Korean · self-published January 2024</p>
+    <p>A record of five years at a social venture accelerator, written for people who take their work and their growth seriously. I wrote it the way I build products: I put 50 candidate topics in front of readers first, then wrote the book around the 32 the data said people needed.</p>
+    <p>I’m publishing the whole book here, chapter by chapter, in Korean with a short English summary for each.</p>
+  </div>
+</div></section>
+<section class="ruled"><div class="wrap">
+  <h2>Contents</h2>
+  <div class="toc">
+    {parts.map(([n, ko, en]) => <div class="part"><span class="num">{n}</span><div><h3 lang="ko">{ko}</h3><p>{en}</p></div><span class="soon">Chapters coming soon</span></div>)}
+  </div>
+</div></section>
+</Base>
+<style>
+.book{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.cover{aspect-ratio:2/3;background:#ffd84d;color:#111;border-radius:4px 10px 10px 4px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 10px 0 0 rgba(0,0,0,.08),0 18px 30px -18px rgba(0,0,0,.45);transform:rotate(-3deg)}
+.cover b{font:700 clamp(44px,6vw,60px)/1.05 "Noto Sans KR",sans-serif;letter-spacing:-.04em}
+.cover span{font-size:14px;font-weight:600}
+h1{font-size:clamp(38px,5.4vw,60px);margin:6px 0 10px}
+.book p{max-width:36em;font-size:18px}
+.ruled{border-top:1px solid var(--rule)}
+.toc{border-top:1px solid var(--ink)}
+.part{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule)}
+.num{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:600}
+.part h3{font:700 22px/1.3 "Noto Sans KR",sans-serif}
+.part p{margin:2px 0 0;color:var(--mute)}
+.soon{font-size:13px;color:var(--mute);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;white-space:nowrap}
+@media(max-width:640px){.book{grid-template-columns:1fr}.cover{max-width:220px;margin:0 auto}.part{grid-template-columns:44px minmax(0,1fr)}.soon{grid-column:2}}
+</style>

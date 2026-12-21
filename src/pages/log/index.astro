@@ -5,9 +5,10 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const cats = ['All', ...new Set(posts.map((p) => p.data.category))];
 ---
-<Base title="Log — Tube Kim" description="Writing on new ventures, small experiments and what an MBA teaches about startups.">
+<Base title="Writing — Hong-il Kim" description="Essays, experiments, business signals and short notes on helping founders move faster.">
 <section style="padding-top:clamp(28px,4vw,48px)"><div class="wrap">
-  <h2>Log</h2>
+  <h2>Writing</h2>
+  <p class="intro">Essays on what I’m learning from the MBA and life abroad, reviews of my own experiments, notes on business signals, and short notes from the road.</p>
   <div class="filters" role="group" aria-label="Filter by category">
     {cats.map((c, i) => <button type="button" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
   </div>
@@ -17,6 +18,7 @@ const cats = ['All', ...new Set(posts.map((p) => p.data.category))];
 </div></section>
 </Base>
 <style>
+.intro{max-width:40em;margin:-12px 0 28px;color:var(--mute);font-size:18px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 32px}
 .filters button{font:500 14px "DM Sans",sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}

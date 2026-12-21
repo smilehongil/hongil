@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/u';
+// Update this page about once a month.
+const updated = 'December 2026';
+const items = [
+  ['Where I am', 'Finishing an exchange semester at Aalto University in Helsinki, then back to my MBA at UBC Sauder in Vancouver.'],
+  ['What I’m learning', 'How startups move from problem–solution fit to product–market fit and on to scale-up, and what a good program can do at each of those steps.'],
+  ['What I’m building', 'This site: a home for my writing, my work and my book, built with AI as a learning project.'],
+  ['What I’m looking for', 'Program manager and program lead roles at accelerators, incubators, university venture programs and innovation hubs in Canada, plus roles running events and communities for founders.'],
+  ['Open to', 'Coffee chats with people who run programs for founders, and collaborations with student startup clubs and communities at UBC.'],
+];
+---
+<Base title="Now — Hong-il Kim" description="What Hong-il Kim is doing, learning and looking for right now.">
+<section><div class="wrap now">
+  <div class="pills"><span class="pill">Now</span><span class="pill">Updated {updated}</span></div>
+  <h1>What I’m doing now</h1>
+  <div class="rows">{items.map(([h, p]) => <div class="row"><h3>{h}</h3><p>{p}</p></div>)}</div>
+  <p class="more">More about how I got here on my <a class="link" href={u('/about')}>About page</a>.</p>
+</div></section>
+</Base>
+<style>
+.now{max-width:880px}
+h1{font-size:clamp(40px,6vw,64px);margin:8px 0 32px}
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:12em minmax(0,1fr);gap:6px 28px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.row h3{font-size:19px;font-weight:600}
+.row p{margin:0;font-size:19px;line-height:1.55}
+.more{margin-top:28px;font-size:17px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+</style>

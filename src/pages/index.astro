@@ -2,12 +2,12 @@
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import { getCollection } from 'astro:content';
-import { cases, blogCategories } from '../data/cases';
+import { programs, ventures, blogCategories } from '../data/cases';
 import { u, inkFor } from '../lib/u';
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const latest = posts.slice(0, 5);
 ---
-<Base title="Tube Kim — I find, test and launch ventures">
+<Base title="Hong-il Kim — programs, events and communities for founders">
 <section style="padding-top:clamp(28px,4vw,48px)"><div class="wrap">
   <div class="top"><h2>Latest</h2><a class="link" href={u('/log')}>All posts</a></div>
   <div class="feed">{latest.map((p, i) => <PostCard post={p} lead={i === 0} />)}</div>
@@ -15,20 +15,33 @@ const latest = posts.slice(0, 5);
 
 <section id="about" class="me-band"><div class="wrap">
   <div class="me">
-    <div class="photo"><img src={u('/images/hero.jpg')} alt="Tube at a standing desk in the MYSC office, Seoul"><span class="sticker">Hi, I’m Tube</span></div>
+    <div class="photo"><img src={u('/images/hero.jpg')} alt="Hong-il at a standing desk in the MYSC office, Seoul"><span class="sticker">Hi, I’m Hong-il</span></div>
     <div>
-      <h2>I find, test and launch ventures.</h2>
-      <p>Five years at MYSC, a Korean social venture accelerator. Two years running my own product studio. Now an MBA candidate at UBC Sauder, with a semester in Helsinki.</p>
-      <p>I like people, and I like small, fast experiments: form a hypothesis, build the smallest test, and let the data decide.</p>
+      <h2>I design and run programs, events and communities that help founders move faster.</h2>
+      <p>Five years leading accelerator programs in Seoul: sourcing startups, building curricula, bringing in mentors and investors, running events. I’ve also tested ideas of my own, so I know what founders are going through.</p>
+      <p>I’m a service designer by training, so I build programs the way I’d build a product: starting from what founders and their customers actually experience.</p>
       <a class="btn" href={u('/about')}>More about me →</a>
     </div>
   </div>
 </div></section>
 
 <section id="work"><div class="wrap">
-  <div class="top"><h2>Selected work</h2><span class="note">Hypothesis, smallest test, evidence</span></div>
+  <div class="top"><h2>Selected work</h2></div>
+  <h3 class="sub">Programs &amp; events I designed and ran</h3>
   <div class="grid">
-    {cases.map((c) => {
+    {programs.map((c) => {
+      const inner = (<>
+        <div class="ph" style={`background:${c.bg};color:${c.ink ?? inkFor(c.bg)}`}><span>{c.tile}</span></div>
+        <div class="pills">{c.tags.map((t) => <span class="pill">{t}</span>)}</div>
+        <h3>{c.title}</h3><p class="ex">{c.text}</p><div class="res" set:html={c.result} />
+      </>);
+      return c.link ? <a class="case" href={u(c.link)}>{inner}</a> : <div class="case">{inner}</div>;
+    })}
+  </div>
+  <h3 class="sub">Ideas I tested myself</h3>
+  <p class="subnote">Why a program lead builds too: testing ideas myself is how I learned what founders actually go through.</p>
+  <div class="grid">
+    {ventures.map((c) => {
       const inner = (<>
         <div class="ph" style={`background:${c.bg};color:${c.ink ?? inkFor(c.bg)}`}><span>{c.tile}</span></div>
         <div class="pills">{c.tags.map((t) => <span class="pill">{t}</span>)}</div>
@@ -41,14 +54,14 @@ const latest = posts.slice(0, 5);
 
 <section id="book" class="ruled"><div class="wrap">
   <div class="book">
-    <div class="cover" aria-hidden="true"><b>일의<br>진심</b><span>Tube · working essay</span></div>
+    <div class="cover" aria-hidden="true"><b>일의<br>진심</b><span>Hong-il Kim · working essay</span></div>
     <div>
       <div class="pills"><span class="pill">Book</span><span class="pill">2024</span></div>
       <h3 class="bt">Sincere About Work</h3>
       <p class="date" style="margin-top:8px">『일의 진심』 · working essay in Korean · published January 2024</p>
       <p>A record of five years at a social venture accelerator, written for people who take their work and growth seriously. I wrote it the way I build products: I put 50 candidate topics in front of readers first, then wrote the book around the 32 the data said people needed.</p>
       <ol class="chips"><li>Do the work excellently</li><li>Fail fast</li><li>Treat relationships with care</li><li>Fix my own problems</li><li>With the people I want to work with</li></ol>
-      <a class="link" href="https://blog.naver.com/kenswood">Read about the book</a>
+      <a class="link" href={u('/book')}>Read the book, chapter by chapter</a>
     </div>
   </div>
 </div></section>
@@ -81,6 +94,9 @@ const latest = posts.slice(0, 5);
 .btn{display:inline-block;background:var(--ink);color:var(--bg);border-radius:999px;padding:13px 22px;font-weight:600;font-size:15px;margin-top:8px}
 .btn:hover{background:var(--acc)}
 @media(max-width:700px){.me{grid-template-columns:1fr}.photo{max-width:260px}}
+.sub{font-size:clamp(22px,2.4vw,28px);margin:8px 0 22px}
+.sub:not(:first-of-type){margin-top:56px}
+.subnote{color:var(--mute);margin:-12px 0 24px;max-width:40em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:40px 22px}
 .case .ph{border-radius:8px;aspect-ratio:4/3;display:flex;align-items:flex-end;padding:16px;font:600 clamp(22px,2.6vw,32px)/1 "DM Sans",sans-serif;letter-spacing:-.02em}
 .case h3{font-size:clamp(20px,1.7vw,23px);line-height:1.2}
