@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import { getCollection } from 'astro:content';
-import { programs, ventures, blogCategories } from '../data/cases';
+import { research, programs, ventures, blogCategories } from '../data/cases';
 import { u, inkFor } from '../lib/u';
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const latest = posts.slice(0, 5);
@@ -27,6 +27,16 @@ const latest = posts.slice(0, 5);
 
 <section id="work"><div class="wrap">
   <div class="top"><h2>Selected work</h2></div>
+  <a class="research" href={research.link}>
+    <img src={u(research.cover)} alt="Illustration of people crossing a stone bridge toward a village at sunrise">
+    <div>
+      <div class="pills"><span class="pill">Research</span><span class="pill">2026</span></div>
+      <h3>{research.title}</h3>
+      <p>{research.text}</p>
+      <p class="note">{research.meta}</p>
+      <span class="link">Read the interactive report ↗</span>
+    </div>
+  </a>
   <h3 class="sub">Programs &amp; events I designed and ran</h3>
   <div class="grid">
     {programs.map((c) => {
@@ -38,8 +48,8 @@ const latest = posts.slice(0, 5);
       return c.link ? <a class="case" href={u(c.link)}>{inner}</a> : <div class="case">{inner}</div>;
     })}
   </div>
-  <h3 class="sub">Ideas I tested myself</h3>
-  <p class="subnote">Why a program lead builds too: testing ideas myself is how I learned what founders actually go through.</p>
+  <h3 class="sub">Products I built and tested</h3>
+  <p class="subnote">Why a program lead builds too: building and testing products, my own and my clients’, is how I learned what founders actually go through.</p>
   <div class="grid">
     {ventures.map((c) => {
       const inner = (<>
@@ -54,12 +64,12 @@ const latest = posts.slice(0, 5);
 
 <section id="book" class="ruled"><div class="wrap">
   <div class="book">
-    <div class="cover" aria-hidden="true"><b>일의<br>진심</b><span>Hong-il Kim · working essay</span></div>
+    <div class="cover" aria-hidden="true"><b>일의<br>진심</b><span>Hong-il Kim · Team Leader’s Mistake Notes</span></div>
     <div>
-      <div class="pills"><span class="pill">Book</span><span class="pill">2024</span></div>
-      <h3 class="bt">Sincere About Work</h3>
-      <p class="date" style="margin-top:8px">『일의 진심』 · working essay in Korean · published January 2024</p>
-      <p>A record of five years at a social venture accelerator, written for people who take their work and growth seriously. I wrote it the way I build products: I put 50 candidate topics in front of readers first, then wrote the book around the 32 the data said people needed.</p>
+      <div class="pills"><span class="pill">Book</span><span class="pill">2022</span></div>
+      <h3 class="bt">Team Leader’s Mistake Notes</h3>
+      <p class="date" style="margin-top:8px">『일의 진심』 · a business book in Korean · 287 pages · self-published August 2022</p>
+      <p>A team leader’s honest notes from five years at a social venture accelerator, written for people who take their work and growth seriously. I wrote it the way I build products: I put 50 candidate topics in front of readers first, then wrote the book around the 32 the data said people needed.</p>
       <ol class="chips"><li>Do the work excellently</li><li>Fail fast</li><li>Treat relationships with care</li><li>Fix my own problems</li><li>With the people I want to work with</li></ol>
       <a class="link" href={u('/book')}>Read the book, chapter by chapter</a>
     </div>
@@ -94,6 +104,12 @@ const latest = posts.slice(0, 5);
 .btn{display:inline-block;background:var(--ink);color:var(--bg);border-radius:999px;padding:13px 22px;font-weight:600;font-size:15px;margin-top:8px}
 .btn:hover{background:var(--acc)}
 @media(max-width:700px){.me{grid-template-columns:1fr}.photo{max-width:260px}}
+.research{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:clamp(14px,2vw,22px);margin-bottom:56px}
+.research img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.research h3{font-size:clamp(28px,3.4vw,42px);margin:4px 0 12px}
+.research p{margin:0 0 12px;color:var(--mute)}
+.research:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media(max-width:760px){.research{grid-template-columns:1fr}}
 .sub{font-size:clamp(22px,2.4vw,28px);margin:8px 0 22px}
 .sub:not(:first-of-type){margin-top:56px}
 .subnote{color:var(--mute);margin:-12px 0 24px;max-width:40em}

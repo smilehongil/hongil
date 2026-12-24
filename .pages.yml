@@ -17,7 +17,7 @@ content:
         label: Category
         type: select
         options:
-          values: [Essays, Smallest Test, Signals, Notes, Korean blog]
+          values: [Essays, Ecosystem, Smallest Test, Notes, Korean blog]
       - { name: tags, label: Tags, type: string, list: true }
       - { name: dek, label: "Summary (2–3 lines on the card)", type: text }
       - { name: cover, label: Cover photo, type: image }

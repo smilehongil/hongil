@@ -8,7 +8,7 @@ const cats = ['All', ...new Set(posts.map((p) => p.data.category))];
 <Base title="Writing — Hong-il Kim" description="Essays, experiments, business signals and short notes on helping founders move faster.">
 <section style="padding-top:clamp(28px,4vw,48px)"><div class="wrap">
   <h2>Writing</h2>
-  <p class="intro">Essays on what I’m learning from the MBA and life abroad, reviews of my own experiments, notes on business signals, and short notes from the road.</p>
+  <p class="intro">Essays on what I’m learning from the MBA and life abroad, visits to startup ecosystems in Vancouver and Helsinki, reviews of my own experiments, and short notes from the road.</p>
   <div class="filters" role="group" aria-label="Filter by category">
     {cats.map((c, i) => <button type="button" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
   </div>

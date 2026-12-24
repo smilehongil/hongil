@@ -6,7 +6,7 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
-    category: z.enum(['Essays', 'Smallest Test', 'Signals', 'Notes', 'Korean blog']),
+    category: z.enum(['Essays', 'Ecosystem', 'Smallest Test', 'Notes', 'Korean blog']),
     tags: z.array(z.string()).default([]),
     dek: z.string().optional(),          // 2–3 line summary shown on cards
     cover: z.string().optional(),        // e.g. /images/dropby.jpg
