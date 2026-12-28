@@ -1,26 +1,41 @@
 ---
-import { u } from '../lib/u';
-const { c } = Astro.props;
+import { u, inkFor } from '../lib/u';
+const { c, compact = false } = Astro.props;
 const Tag = c.link ? 'a' : 'div';
 const meta = [['Client', c.client], ['Role', c.role], ['Team', c.team], ['Date', c.date]];
 const story = [['Challenge', c.challenge], ['Action', c.action]];
+const bg = c.color || '#e9e4d8';
 ---
-<Tag class="case" href={c.link ? u(c.link) : undefined}>
-  <div class="head"><span class="dot" style={`background:${c.color}`}></span><h4>{c.name}</h4>{c.link && <span class="go" aria-hidden="true">→</span>}</div>
-  <dl class="meta">{meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v || '—'}</dd></div>)}</dl>
-  <dl class="story">
-    {story.map(([k, v]) => <div><dt>{k}</dt><dd>{v || '—'}</dd></div>)}
-    <div class="res"><dt>Result</dt><dd>{c.result || '—'}</dd></div>
-  </dl>
+<Tag class:list={['case', { compact }]} href={c.link ? u(c.link) : undefined}>
+  {c.photo
+    ? <img class="ph" src={u(c.photo)} alt="" loading="lazy">
+    : <div class="ph tile" style={`background:${bg};color:${inkFor(bg)}`}><span>{c.name}</span></div>}
+  <div class="body">
+    {c.type && <span class="pill">{c.type}</span>}
+    <h4>{c.name}{c.link && <span class="go" aria-hidden="true"> →</span>}</h4>
+    {compact ? (
+      <p class="res1">{c.result}</p>
+    ) : (
+      <>
+        <dl class="meta">{meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v || '—'}</dd></div>)}</dl>
+        <dl class="story">
+          {story.map(([k, v]) => <div><dt>{k}</dt><dd>{v || '—'}</dd></div>)}
+          <div class="res"><dt>Result</dt><dd>{c.result || '—'}</dd></div>
+        </dl>
+      </>
+    )}
+  </div>
 </Tag>
 <style>
-.case{display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px 20px 20px}
+.case{display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
 a.case:hover{border-color:var(--ink)}
-.head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-h4{font-size:20px;font-weight:500;line-height:1.2;margin:0}
-.go{margin-left:auto;font-size:18px}
 a.case:hover h4{text-decoration:underline}
+.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.tile{display:flex;align-items:flex-end;padding:16px;font:600 clamp(20px,2.2vw,26px)/1.05 "DM Sans",sans-serif;letter-spacing:-.02em}
+.body{display:flex;flex-direction:column;flex:1;padding:14px 18px 18px}
+.pill{align-self:flex-start;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;border:1px solid var(--ink);border-radius:99px;padding:3px 10px;margin-bottom:10px}
+h4{font-size:20px;font-weight:500;line-height:1.2;margin:0 0 8px}
+.res1{margin:auto 0 0;font-size:15px;line-height:1.45;color:var(--ink);background:var(--bg);border-radius:10px;padding:10px 12px}
 dl{margin:0}
 dt{font-size:12px;font-weight:600;text-transform:uppercase;color:var(--mute);letter-spacing:.02em}
 dd{margin:2px 0 0;font-size:15px;line-height:1.45}

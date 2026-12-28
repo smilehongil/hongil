@@ -30,7 +30,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 
 <!-- 2. WRITING -->
 <section class="writing"><div class="wrap">
-  <div class="top"><h2>{home.writingTitle}</h2><a class="link" href={u('/log')}>All writing</a></div>
+  <div class="top"><h2>{home.writingTitle}{home.writingNote && <span class="h2note"> {home.writingNote}</span>}</h2><a class="link" href={u('/log')}>All writing</a></div>
   <div class="feed">{latest.map((p) => <PostCard post={p} />)}</div>
   <a class="readmore" href={u('/log')}><span><b>Want to read more?</b><small>{posts.length} posts: essays, ecosystem visits and notes</small></span><span class="arrow" aria-hidden="true">→</span></a>
 </div></section>
@@ -45,7 +45,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
     <div><div class="pills"><span class="pill">Research</span><span class="pill">2026</span></div><h3>{research.title}</h3><p>{research.text}</p><span class="link">Read about the research →</span></div>
   </a>
 </div>
-<div class="rail" id="workRail" tabindex="0" aria-label="Projects">{work.map((c) => <div class="slot"><WorkCard c={c} /></div>)}<a class="slot all" href={u('/projects')}><span>All projects →</span></a></div>
+<div class="rail" id="workRail" tabindex="0" aria-label="Projects">{work.map((c) => <div class="slot"><WorkCard c={c} compact /></div>)}<a class="slot all" href={u('/projects')}><span>All projects →</span></a></div>
 </section>
 
 <!-- 4. TOPICS -->
@@ -116,6 +116,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 </script>
 
 <style>
+.h2note{font-size:.45em;font-weight:400;color:var(--mute);letter-spacing:0;white-space:nowrap}
 /* intro */
 .intro{background:var(--ink);color:var(--bg);padding-block:clamp(20px,2.6vw,32px)}
 .intro-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center;max-width:960px}

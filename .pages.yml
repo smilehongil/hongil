@@ -40,6 +40,7 @@ content:
           - { name: photo, label: Photo, type: image }
           - { name: photoAlt, label: Photo description, type: string }
       - { name: writingTitle, label: Writing section title, type: string }
+      - { name: writingNote, label: Small text after the writing title, type: string }
       - { name: projectsTitle, label: Projects section title, type: string }
       - { name: topics, label: "Topic keywords (must match post tags or categories)", type: string, list: true }
       - name: more
@@ -125,6 +126,8 @@ content:
         list: true
         fields: &pf
           - { name: name, type: string }
+          - { name: type, label: "What kind of work (e.g. Accelerator program)", type: string }
+          - { name: photo, type: image }
           - { name: color, label: "Dot colour (e.g. #ff5a36)", type: string }
           - { name: client, type: string }
           - { name: role, type: string }
