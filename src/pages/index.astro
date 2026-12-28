@@ -90,12 +90,12 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 
 <!-- 8. QUICK LINKS -->
 <section class="quick"><div class="wrap">
-  <div class="qgrid">
-    <a href={u('/log')} style="background:#ffd84d"><b>Writing</b><span>Essays, ecosystem visits and notes</span></a>
-    <a href={u('/projects')} style="background:#cfe3ff"><b>Projects</b><span>Programs, events and products</span></a>
-    <a href={u('/about')} style="background:#ffb4a2"><b>About</b><span>Who I am and how I got here</span></a>
-    <a href={u('/book')} style="background:#c8f0d8"><b>Book</b><span>Team Leader’s Mistake Notes</span></a>
-  </div>
+  <nav class="qlist" aria-label="Explore the site">
+    <a href={u('/log')}><span class="qn">01</span><b>Writing</b><span class="qd">Essays, ecosystem visits and notes</span><span class="qa" aria-hidden="true">→</span></a>
+    <a href={u('/projects')}><span class="qn">02</span><b>Projects</b><span class="qd">Programs, events and products</span><span class="qa" aria-hidden="true">→</span></a>
+    <a href={u('/about')}><span class="qn">03</span><b>About</b><span class="qd">Who I am and how I got here</span><span class="qa" aria-hidden="true">→</span></a>
+    <a href={u('/book')}><span class="qn">04</span><b>Book</b><span class="qd">Team Leader’s Mistake Notes</span><span class="qa" aria-hidden="true">→</span></a>
+  </nav>
 </div></section>
 </Base>
 
@@ -191,10 +191,13 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 .book:hover h3{text-decoration:underline}
 /* quick */
 .quick{padding-top:0}
-.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.qgrid a{border-radius:16px;padding:22px 20px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;color:#111;transition:transform .15s}
-.qgrid a:hover{transform:translateY(-4px)}
-.qgrid b{font-size:clamp(24px,2.6vw,32px);font-weight:500}
-.qgrid span{font-size:15px}
-@media(max-width:760px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qlist{border-top:1px solid var(--ink)}
+.qlist a{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1.2fr) 40px;align-items:baseline;gap:16px;padding:22px 4px;border-bottom:1px solid var(--rule);color:var(--ink);transition:padding .2s,background .2s}
+.qlist a:hover{background:var(--card);padding-inline:16px}
+.qn{font-size:14px;color:var(--mute)}
+.qlist b{font-size:clamp(26px,3.2vw,40px);font-weight:500;letter-spacing:-.02em;line-height:1}
+.qd{font-size:16px;color:var(--mute)}
+.qa{font-size:22px;justify-self:end;transition:transform .2s}
+.qlist a:hover .qa{transform:translateX(4px);color:var(--acc)}
+@media(max-width:640px){.qlist a{grid-template-columns:32px minmax(0,1fr) 28px}.qd{grid-column:2;font-size:14px}.qa{grid-column:3;grid-row:1}}
 </style>
