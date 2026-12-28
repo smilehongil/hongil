@@ -119,7 +119,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 /* intro */
 .intro{background:var(--ink);color:var(--bg);padding-block:clamp(20px,2.6vw,32px)}
 .intro-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center;max-width:960px}
-.photo{width:clamp(88px,9vw,116px);aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:12px;display:block}
+.photo{width:clamp(88px,9vw,116px);aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:50%;transform:scaleX(-1);display:block}
 .hello{font-size:clamp(20px,2.2vw,26px);font-weight:500;margin:0 0 6px;letter-spacing:-.015em}
 .itext{font-size:clamp(15px,1.4vw,17px);line-height:1.55;opacity:.82;margin:0 0 10px;max-width:46em}
 .ilinks{margin:0;font-size:14px}
