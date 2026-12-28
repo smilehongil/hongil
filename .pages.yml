@@ -41,13 +41,16 @@ content:
           - { name: photoAlt, label: Photo description, type: string }
       - { name: writingTitle, label: Writing section title, type: string }
       - { name: writingNote, label: Small text after the writing title, type: string }
+      - { name: writingDek, label: One line under the writing title, type: text }
       - { name: projectsTitle, label: Projects section title, type: string }
+      - { name: projectsDek, label: One line under the projects title, type: text }
       - { name: topics, label: "Topic keywords (must match post tags or categories)", type: string, list: true }
       - name: more
         label: A little more about me
         type: object
         fields:
           - { name: title, type: string }
+          - { name: dek, label: One line under the title, type: text }
           - { name: principlesTitle, label: Principles label, type: string }
           - name: principles
             type: object
@@ -72,10 +75,11 @@ content:
               - { name: n, label: Number, type: string }
               - { name: label, label: What it means, type: string }
       - name: friends
-        label: Words from friends
+        label: Words from MBA peers
         type: object
         fields:
           - { name: title, type: string }
+          - { name: dek, label: One line under the title, type: text }
           - name: quotes
             type: object
             list: true

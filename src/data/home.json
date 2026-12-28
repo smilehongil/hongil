@@ -74,7 +74,8 @@
         "n": "2",
         "label": "national awards for service design and social innovation"
       }
-    ]
+    ],
+    "dek": "How I like to work, what I’m good at, and a few numbers from the last eight years."
   },
   "friends": {
     "title": "A few words from MBA peers",
@@ -111,7 +112,8 @@
         "after": ". In a group of loud people, he will make sure your voice is heard.",
         "photo": "/images/people/kat-castel.jpg"
       }
-    ]
+    ],
+    "dek": "Classmates I worked with on MBA team projects, in their own words."
   },
   "connect": {
     "question": "Shall we stay in touch?",
@@ -122,5 +124,7 @@
     "email": "smile.hongil@gmail.com",
     "blog": "https://blog.naver.com/kenswood"
   },
-  "writingNote": "at the moment"
+  "writingNote": "at the moment",
+  "writingDek": "What I’m seeing, learning and testing as an MBA student in Vancouver and an exchange student in Helsinki.",
+  "projectsDek": "Programs I designed and ran, and products I built and tested, each with what came of it."
 }

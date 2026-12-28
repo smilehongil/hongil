@@ -29,14 +29,14 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 
 <!-- 2. WRITING -->
 <section class="writing"><div class="wrap">
-  <div class="top"><h2>{home.writingTitle}{home.writingNote && <span class="h2note"> {home.writingNote}</span>}</h2><a class="link" href={u('/log')}>All writing</a></div>
+  <div class="top"><div><h2>{home.writingTitle}{home.writingNote && <span class="h2note"> {home.writingNote}</span>}</h2>{home.writingDek && <p class="secdek">{home.writingDek}</p>}</div><a class="link" href={u('/log')}>All writing</a></div>
   <div class="feed">{latest.map((p) => <PostCard post={p} />)}</div>
   <a class="readmore" href={u('/log')}><span><b>Want to read more?</b><small>{posts.length} posts: essays, ecosystem visits and notes</small></span><span class="arrow" aria-hidden="true">→</span></a>
 </div></section>
 
 <!-- 3. PROJECTS -->
 <section class="projects"><div class="wrap">
-  <div class="top"><h2>{home.projectsTitle}</h2>
+  <div class="top"><div><h2>{home.projectsTitle}</h2>{home.projectsDek && <p class="secdek">{home.projectsDek}</p>}</div>
     <div class="arrows"><button type="button" data-rail="workRail" data-dir="-1" aria-label="Previous projects">←</button><button type="button" data-rail="workRail" data-dir="1" aria-label="Next projects">→</button></div>
   </div>
 </div>
@@ -50,7 +50,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 
 <!-- 5. MORE ABOUT ME -->
 <section id="more" class="more"><div class="wrap">
-  <div class="top"><h2>{more.title}</h2><a class="link" href={u('/about')}>Read my story</a></div>
+  <div class="top"><div><h2>{more.title}</h2>{more.dek && <p class="secdek">{more.dek}</p>}</div><a class="link" href={u('/about')}>Read my story</a></div>
   <div class="how">
     <div class="principles">
       <p class="note">{more.principlesTitle}</p>
@@ -69,7 +69,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 
 <!-- 6. FRIENDS -->
 <section class="friends"><div class="wrap">
-  <h2>{friends.title}</h2>
+  <div class="secwrap"><h2>{friends.title}</h2>{friends.dek && <p class="secdek">{friends.dek}</p>}</div>
   <div class="quotes">
     {friends.quotes.map((t) => (
       <blockquote class="quote">
@@ -110,6 +110,9 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 </script>
 
 <style>
+.secdek{margin:10px 0 0;font-size:clamp(17px,1.7vw,21px);line-height:1.45;color:var(--ink);opacity:.8;max-width:34em}
+.secwrap{margin-bottom:28px}.secwrap h2{margin:0}
+.top{align-items:flex-end}
 .h2note{font-size:.45em;font-weight:400;color:var(--mute);letter-spacing:0;white-space:nowrap}
 /* intro */
 .intro{background:var(--ink);color:var(--bg);padding-block:clamp(20px,2.6vw,32px)}
