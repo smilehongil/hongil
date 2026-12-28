@@ -12,8 +12,9 @@ const cats = ['All', ...new Set(posts.map((p) => p.data.category))];
   <div class="filters" role="group" aria-label="Filter by category">
     {cats.map((c, i) => <button type="button" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
   </div>
+  <p class="tagnote" id="tagnote" hidden>Showing posts about <b id="tagname"></b> · <a href="#" id="tagclear">show all</a></p>
   <div class="board">
-    {posts.map((p) => <div class="item" data-cat={p.data.category}><PostCard post={p} /></div>)}
+    {posts.map((p) => <div class="item" data-cat={p.data.category} data-tags={[p.data.category, ...p.data.tags].map((t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')).join(' ')}><PostCard post={p} /></div>)}
   </div>
 </div></section>
 </Base>
@@ -25,6 +26,7 @@ const cats = ['All', ...new Set(posts.map((p) => p.data.category))];
 .filters button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 22px}
 .item[hidden]{display:none}
+.tagnote{margin:-16px 0 24px;font-size:16px}.tagnote a{border-bottom:2px solid var(--acc)}
 </style>
 <script>
 {
@@ -34,6 +36,18 @@ const cats = ['All', ...new Set(posts.map((p) => p.data.category))];
     btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     const c = b.dataset.cat;
     items.forEach((it) => { it.hidden = c !== 'All' && it.dataset.cat !== c; });
+    note.hidden = true;
   }));
+  const note = document.getElementById('tagnote');
+  const byTag = () => {
+    const m = location.hash.match(/^#t-([a-z0-9-]+)$/);
+    if (!m) { note.hidden = true; items.forEach((it) => { it.hidden = false; }); return; }
+    items.forEach((it) => { it.hidden = !(it.dataset.tags || '').split(' ').includes(m[1]); });
+    btns.forEach((x) => x.setAttribute('aria-pressed', 'false'));
+    document.getElementById('tagname').textContent = m[1].replace(/-/g, ' ');
+    note.hidden = false;
+  };
+  document.getElementById('tagclear').addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', location.pathname); byTag(); btns[0].setAttribute('aria-pressed', 'true'); });
+  addEventListener('hashchange', byTag); byTag();
 }
 </script>

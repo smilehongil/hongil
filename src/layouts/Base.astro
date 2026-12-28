@@ -2,8 +2,8 @@
 import { u } from '../lib/u';
 import Bot from '../components/Bot.astro';
 import home from '../data/home.json';
-interface Props { title: string; description?: string; }
-const { title, description = 'Hong-il Kim — I design and run programs, events and communities that help founders move faster.' } = Astro.props;
+interface Props { title: string; description?: string; hideHello?: boolean; }
+const { title, hideHello = false, description = 'Hong-il Kim — I design and run programs, events and communities that help founders move faster.' } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -46,11 +46,23 @@ header.site nav a{padding-block:10px}
 header.site nav a:hover{color:var(--acc)}
 header.site .cta{border:1px solid var(--ink);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;text-transform:uppercase}
 header.site .cta:hover{background:var(--ink);color:var(--bg)}
-footer.site{background:var(--acc);color:#111;padding-block:clamp(48px,7vw,96px)}
-footer.site h2{max-width:13em;margin-bottom:28px}
-footer.site .contact{display:flex;flex-wrap:wrap;gap:10px}
-footer.site .contact a{display:inline-block;border:1px solid #111;border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px}
-footer.site .contact a:hover{background:#111;color:var(--acc)}
+.hello-band{background:var(--acc);color:#111;padding-block:clamp(44px,6vw,80px)}
+.hello-band h2{max-width:14em;margin-bottom:24px}
+.hello-band .contact{display:flex;flex-wrap:wrap;gap:10px}
+.hello-band .contact a{display:inline-block;border:1px solid #111;border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px}
+.hello-band .contact a:hover{background:#111;color:var(--acc)}
+footer.site{padding-block:clamp(48px,6vw,80px) 32px}
+.eyes{display:flex;gap:6px;margin-bottom:36px}
+.eyes span{width:44px;height:44px;border-radius:50%;border:5px solid var(--ink);display:grid;place-items:center;transition:transform .12s}
+.eyes i{width:14px;height:14px;border-radius:50%;background:var(--ink);transition:transform .08s linear}
+.eyes.blink span{transform:scaleY(.12)}
+.fcols{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
+.fcols h3{font-size:17px;font-weight:600;margin-bottom:16px}
+.fcols a{display:block;padding:5px 0;font-size:16px}
+.fcols a:hover{color:var(--acc)}
+.fabout p{margin:0;max-width:30em;font-size:16px;line-height:1.6}
+.fine{margin-top:48px;font-size:13px;color:var(--mute)}
+@media(max-width:760px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.fabout{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -59,16 +71,39 @@ footer.site .contact a:hover{background:#111;color:var(--acc)}
   <nav><a href={u('/log')}>Writing</a><a href={u('/#work')}>Work</a><a href={u('/book')}>Book</a><a href={u('/about')}>About</a><a href={u('/now')}>Now</a><a class="cta" href={u('/#connect')}>Say hello</a></nav>
 </div></header>
 <slot />
-<footer class="site" id="contact"><div class="wrap">
+{!hideHello && <section class="hello-band" id="contact"><div class="wrap">
   <h2>Running a program for founders, or building one? I’d love to hear from you.</h2>
   <div class="contact">
-    {home.connect.instagram && <a href={home.connect.instagram}>Instagram ↗</a>}
+    {home.connect.email && <a href={`mailto:${home.connect.email}`}>✉ {home.connect.email}</a>}
     {home.connect.linkedin && <a href={home.connect.linkedin}>LinkedIn ↗</a>}
-    {home.connect.email && <a href={`mailto:${home.connect.email}`}>{home.connect.email}</a>}
-    <a href={home.connect.blog}>Korean blog ↗</a>
+    {home.connect.instagram && <a href={home.connect.instagram}>Instagram ↗</a>}
   </div>
-  <p style="margin-top:44px;font-size:14px">Vancouver · Helsinki · Seoul</p>
+</div></section>}
+<footer class="site"><div class="wrap">
+  <div class="eyes" id="eyes" aria-hidden="true"><span><i></i></span><span><i></i></span></div>
+  <div class="fcols">
+    <div class="fabout"><h3>About</h3><p>I’m Hong-il (Tube) Kim. I design and run programs, events and communities that help founders move faster. Seoul, Vancouver and Helsinki so far, and writing about all of it here.</p></div>
+    <div><h3>Explore</h3><a href={u('/about')}>About</a><a href={u('/now')}>Now</a><a href={u('/#work')}>Work</a><a href={u('/book')}>Book</a></div>
+    <div><h3>Writing</h3><a href={u('/log#t-essays')}>Essays</a><a href={u('/log#t-ecosystem')}>Ecosystem</a><a href={u('/log#t-notes')}>Notes</a><a href={u('/log')}>All posts</a></div>
+    <div><h3>Social</h3>{home.connect.linkedin && <a href={home.connect.linkedin}>LinkedIn</a>}{home.connect.instagram && <a href={home.connect.instagram}>Instagram</a>}{home.connect.email && <a href={`mailto:${home.connect.email}`}>Email</a>}<a href={home.connect.blog}>Korean blog</a></div>
+  </div>
+  <p class="fine">© {new Date().getFullYear()} Hong-il Kim · Vancouver · Helsinki · Seoul</p>
 </div></footer>
+<script>
+{
+  const eyes = document.querySelectorAll('#eyes span');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still) addEventListener('pointermove', (e) => {
+    eyes.forEach((el) => {
+      const r = el.getBoundingClientRect(); const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const a = Math.atan2(e.clientY - cy, e.clientX - cx); const d = Math.min(r.width * 0.22, Math.hypot(e.clientX - cx, e.clientY - cy) / 12);
+      el.firstElementChild.style.transform = `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d}px)`;
+    });
+  }, { passive: true });
+  const blink = () => { document.getElementById('eyes')?.classList.add('blink'); setTimeout(() => document.getElementById('eyes')?.classList.remove('blink'), 160); setTimeout(blink, 3000 + Math.random() * 4000); };
+  if (!still) setTimeout(blink, 2500);
+}
+</script>
 <Bot />
 </body>
 </html>

@@ -65,28 +65,32 @@
         "role": "Business Analytics, 4 years",
         "before": "Hong is a mountain of positive energy who brings warmth, encouragement, and a genuinely caring presence to the people around him. He is ",
         "highlight": "an exceptional listener who makes others feel understood, supported, and valued in every conversation",
-        "after": "."
+        "after": ".",
+        "photo": "/images/people/amin-parnian-pour.jpg"
       },
       {
         "name": "Layli Fard",
         "role": "Senior Project Manager, 20 years",
         "before": "Hong is highly credible and dependable. He is goal-oriented, consistently completes his work ahead of deadlines, and often ",
         "highlight": "steps in to support teammates when they are behind to ensure the overall success of the group",
-        "after": "."
+        "after": ".",
+        "photo": "/images/people/layli-fard.jpg"
       },
       {
         "name": "Riku Nakazawa",
         "role": "Product & Business Development, 4 years",
         "before": "As VP of Communications in the MBA Society, ",
         "highlight": "he organized communication channels by class and by purpose, ensuring that messages reached the right people without overwhelming others",
-        "after": ". It significantly improved how smoothly our cohort communicates."
+        "after": ". It significantly improved how smoothly our cohort communicates.",
+        "photo": "/images/people/riku-nakazawa.jpg"
       },
       {
         "name": "Kat Castel",
         "role": "Systems & Workflow Specialist, 9 years",
         "before": "What I appreciate most about Hong is his character. He has ",
         "highlight": "a strong sense of integrity, is always open to feedback and is the kind of teammate who makes working together genuinely smooth",
-        "after": ". In a group of loud people, he will make sure your voice is heard."
+        "after": ". In a group of loud people, he will make sure your voice is heard.",
+        "photo": "/images/people/kat-castel.jpg"
       }
     ]
   },
@@ -103,11 +107,11 @@
   },
   "connect": {
     "question": "Shall we stay in touch?",
-    "text": "No big ask. Follow along, or send a quick hello on Instagram or LinkedIn. I read every message and reply to everyone.",
+    "text": "No big ask. Follow along, or send a quick hello by email, LinkedIn or Instagram. I read every message and reply to everyone.",
     "photo": "/images/ig/p19_18081216883951508.jpg",
-    "linkedin": "",
+    "linkedin": "https://www.linkedin.com/in/hongil-kim/",
     "instagram": "https://www.instagram.com/hongil_tube/",
-    "email": "",
+    "email": "smile.hongil@gmail.com",
     "blog": "https://blog.naver.com/kenswood"
   }
 }
