@@ -31,6 +31,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 <section class="writing"><div class="wrap">
   <div class="top"><h2>{home.writingTitle}</h2><a class="link" href={u('/log')}>All writing</a></div>
   <div class="feed">{latest.map((p) => <PostCard post={p} />)}</div>
+  <a class="readmore" href={u('/log')}><span><b>Want to read more?</b><small>{posts.length} posts: essays, ecosystem visits and notes</small></span><span class="arrow" aria-hidden="true">→</span></a>
 </div></section>
 
 <!-- 3. PROJECTS -->
@@ -124,6 +125,13 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 .feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 22px}
 @media(max-width:900px){.feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.feed{grid-template-columns:1fr}}
+.readmore{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:44px;padding:22px 26px;border:1px solid var(--ink);border-radius:16px;transition:background .15s,color .15s}
+.readmore b{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:500}
+.readmore small{font-size:15px;color:var(--mute)}
+.readmore .arrow{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:22px;flex:none;transition:transform .15s}
+.readmore:hover{background:var(--ink);color:var(--bg)}
+.readmore:hover small{color:var(--bg);opacity:.75}
+.readmore:hover .arrow{background:var(--acc);color:#111;transform:translateX(4px)}
 /* projects */
 .projects{border-top:1px solid var(--rule)}
 .arrows{display:flex;gap:8px}
