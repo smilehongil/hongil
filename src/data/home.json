@@ -1,0 +1,113 @@
+{
+  "hero": {
+    "hello": "Hi, I’m Hong-il.",
+    "headline": "I design and run programs, events and communities that help founders move faster.",
+    "sub": "Five years leading accelerator programs in Seoul, an MBA at UBC Sauder, a semester at Aalto and Slush. Friends call me Tube.",
+    "now": "Now: finishing my exchange in Europe, heading back to Vancouver. Open to startup program roles.",
+    "photo": "/images/ig/p01_17976736439980358.jpg",
+    "photoAlt": "Hong-il smiling at the Slush Volunteer Day stage in Helsinki"
+  },
+  "journey": {
+    "question": "So, where have you been?",
+    "stops": [
+      {
+        "city": "Seoul",
+        "years": "2017–2025",
+        "what": "Ran 7 accelerator programs for 130 startups at MYSC, then my own product studio.",
+        "photo": "/images/hero.jpg"
+      },
+      {
+        "city": "Vancouver",
+        "years": "2025–",
+        "what": "MBA at UBC Sauder. VP Communications. Research on Canada’s venture support programs.",
+        "photo": "/images/ig/p09_18094757390215019.jpg"
+      },
+      {
+        "city": "Helsinki",
+        "years": "2026",
+        "what": "Exchange at Aalto University. Volunteer lead in the Meeting Area at Slush.",
+        "photo": "/images/ig/p00_18084746198367178.jpg"
+      }
+    ]
+  },
+  "trust": {
+    "question": "Why should I trust you?",
+    "stats": [
+      {
+        "n": "130",
+        "label": "startups across 7 programs I designed and ran"
+      },
+      {
+        "n": "~$12M",
+        "label": "CAD raised by the NEST portfolio I led"
+      },
+      {
+        "n": "50,000",
+        "label": "founder–investor meetings in the Slush area my team ran"
+      },
+      {
+        "n": "2",
+        "label": "national awards for service design and social innovation"
+      }
+    ],
+    "places": [
+      "MYSC",
+      "UBC Sauder",
+      "Aalto University",
+      "Slush",
+      "Hyundai Motor Group",
+      "University of Cape Town"
+    ],
+    "quotesTitle": "What my MBA teammates say",
+    "quotes": [
+      {
+        "name": "Amin Parnian Pour",
+        "role": "Business Analytics, 4 years",
+        "before": "Hong is a mountain of positive energy who brings warmth, encouragement, and a genuinely caring presence to the people around him. He is ",
+        "highlight": "an exceptional listener who makes others feel understood, supported, and valued in every conversation",
+        "after": "."
+      },
+      {
+        "name": "Layli Fard",
+        "role": "Senior Project Manager, 20 years",
+        "before": "Hong is highly credible and dependable. He is goal-oriented, consistently completes his work ahead of deadlines, and often ",
+        "highlight": "steps in to support teammates when they are behind to ensure the overall success of the group",
+        "after": "."
+      },
+      {
+        "name": "Riku Nakazawa",
+        "role": "Product & Business Development, 4 years",
+        "before": "As VP of Communications in the MBA Society, ",
+        "highlight": "he organized communication channels by class and by purpose, ensuring that messages reached the right people without overwhelming others",
+        "after": ". It significantly improved how smoothly our cohort communicates."
+      },
+      {
+        "name": "Kat Castel",
+        "role": "Systems & Workflow Specialist, 9 years",
+        "before": "What I appreciate most about Hong is his character. He has ",
+        "highlight": "a strong sense of integrity, is always open to feedback and is the kind of teammate who makes working together genuinely smooth",
+        "after": ". In a group of loud people, he will make sure your voice is heard."
+      }
+    ]
+  },
+  "thinking": {
+    "question": "What are you thinking about these days?",
+    "featured": [
+      "2026-09-07-trust-based-culture",
+      "2026-11-12-17-programs-at-aalto",
+      "2026-04-02-south-africa-job-creation"
+    ]
+  },
+  "work": {
+    "question": "What have you built?"
+  },
+  "connect": {
+    "question": "Shall we stay in touch?",
+    "text": "No big ask. Follow along, or send a quick hello on Instagram or LinkedIn. I read every message and reply to everyone.",
+    "photo": "/images/ig/p19_18081216883951508.jpg",
+    "linkedin": "",
+    "instagram": "https://www.instagram.com/hongil_tube/",
+    "email": "",
+    "blog": "https://blog.naver.com/kenswood"
+  }
+}

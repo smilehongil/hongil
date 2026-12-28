@@ -1,0 +1,12 @@
+{
+  "name": "Hong-il’s guide",
+  "greeting": "Hi! 👋 I’m Hong-il’s guide. What would you like to know?",
+  "nudge": "Hi! Ask me about Hong-il",
+  "questions": [
+    { "q": "Who is Hong-il?", "a": "Hong-il (friends call him Tube) designs and runs programs, events and communities for founders. Five years at MYSC in Seoul, now an MBA at UBC Sauder in Vancouver, with a semester at Aalto and Slush in Helsinki.", "link": "/about", "linkText": "Read his story" },
+    { "q": "What is he best at?", "a": "Running startup programs end to end: sourcing founders, designing curricula, bringing in mentors and investors, and running events. He’s a service designer by training, so he builds programs from what founders actually experience.", "link": "/#work", "linkText": "See his work" },
+    { "q": "Show me his best work", "a": "Start with his research on Canada’s startup support programs, The Real Product Is Access: 11 interviews at five organizations, turned into an interactive report.", "link": "/log/2026-12-16-the-real-product-is-access", "linkText": "Open the research" },
+    { "q": "What is he looking for?", "a": "Program manager and program lead roles at accelerators, incubators, university venture programs and innovation hubs in Canada, plus collaborations with student startup communities.", "link": "/now", "linkText": "See his Now page" },
+    { "q": "How can I say hi?", "a": "The easiest way: follow him on Instagram or LinkedIn and send a quick hello. He replies to everyone.", "link": "/#connect", "linkText": "Ways to say hi" }
+  ]
+}

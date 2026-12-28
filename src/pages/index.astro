@@ -2,136 +2,217 @@
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import { getCollection } from 'astro:content';
-import { research, programs, ventures, blogCategories } from '../data/cases';
+import { research, programs, ventures } from '../data/cases';
+import home from '../data/home.json';
 import { u, inkFor } from '../lib/u';
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const latest = posts.slice(0, 5);
+const featured = home.thinking.featured.map((id) => posts.find((p) => p.id === id)).filter(Boolean);
+const latest = posts.filter((p) => !home.thinking.featured.includes(p.id)).slice(0, 3);
+const { hero, journey, trust, connect } = home;
+const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const cupColors = ['#ffd84d', '#cfe3ff', '#ffb4a2', '#c8f0d8'];
 ---
 <Base title="Hong-il Kim — programs, events and communities for founders">
-<section style="padding-top:clamp(28px,4vw,48px)"><div class="wrap">
-  <div class="top"><h2>Latest</h2><a class="link" href={u('/log')}>All posts</a></div>
-  <div class="feed">{latest.map((p, i) => <PostCard post={p} lead={i === 0} />)}</div>
+
+<!-- HERO -->
+<section class="hero"><div class="wrap hero-in">
+  <div class="hero-text">
+    <p class="hello">{hero.hello}</p>
+    <h1>{hero.headline}</h1>
+    <p class="sub">{hero.sub}</p>
+    <p class="now"><span class="dot"></span>{hero.now}</p>
+    <div class="cta-row">
+      <a class="btn" href="#connect">Say hello</a>
+      <a class="btn ghost" href={u('/about')}>My story</a>
+    </div>
+  </div>
+  <figure class="hero-photo">
+    <img src={u(hero.photo)} alt={hero.photoAlt}>
+    <span class="sticker">Hi! ☺</span>
+  </figure>
 </div></section>
 
-<section id="about" class="me-band"><div class="wrap">
-  <div class="me">
-    <div class="photo"><img src={u('/images/hero.jpg')} alt="Hong-il at a standing desk in the MYSC office, Seoul"><span class="sticker">Hi, I’m Hong-il</span></div>
-    <div>
-      <h2>I design and run programs, events and communities that help founders move faster.</h2>
-      <p>Five years leading accelerator programs in Seoul: sourcing startups, building curricula, bringing in mentors and investors, running events. I’ve also tested ideas of my own, so I know what founders are going through.</p>
-      <p>I’m a service designer by training, so I build programs the way I’d build a product: starting from what founders and their customers actually experience.</p>
-      <a class="btn" href={u('/about')}>More about me →</a>
-    </div>
+<!-- JOURNEY -->
+<section class="journey"><div class="wrap">
+  <h2 class="q"><span class="cup">☕</span>{journey.question}</h2>
+  <div class="stops">
+    {journey.stops.map((s, i) => (
+      <div class="stop">
+        <img src={u(s.photo)} alt={`${s.city}`} loading="lazy">
+        <div class="stop-meta"><span class="num">{i + 1}</span><b>{s.city}</b><span class="yrs">{s.years}</span></div>
+        <p>{s.what}</p>
+      </div>
+    ))}
   </div>
 </div></section>
 
-<section id="work"><div class="wrap">
-  <div class="top"><h2>Selected work</h2></div>
-  <a class="research" href={research.link}>
+<!-- TRUST -->
+<section class="trust"><div class="wrap">
+  <h2 class="q"><span class="cup">☕</span>{trust.question}</h2>
+  <div class="stats">{trust.stats.map((s) => <div><b>{s.n}</b><span>{s.label}</span></div>)}</div>
+  <div class="places"><span class="note">Where I’ve worked and learned</span>{trust.places.map((p) => <span class="place">{p}</span>)}</div>
+  <h3 class="qt">{trust.quotesTitle}</h3>
+  <div class="quotes">
+    {trust.quotes.map((t, i) => (
+      <blockquote class="quote">
+        <p>“{t.before}<mark>{t.highlight}</mark>{t.after}”</p>
+        <footer><span class="av" style={`background:${cupColors[i % 4]}`}>{initials(t.name)}</span><span><b>{t.name}</b><small>{t.role}</small></span></footer>
+      </blockquote>
+    ))}
+  </div>
+</div></section>
+
+<!-- THINKING -->
+<section class="thinking"><div class="wrap">
+  <h2 class="q"><span class="cup">☕</span>{home.thinking.question}</h2>
+  <a class="research" href={u('/log/2026-12-16-the-real-product-is-access')}>
     <img src={u(research.cover)} alt="Illustration of people crossing a stone bridge toward a village at sunrise">
     <div>
       <div class="pills"><span class="pill">Research</span><span class="pill">2026</span></div>
       <h3>{research.title}</h3>
       <p>{research.text}</p>
-      <p class="note">{research.meta}</p>
-      <span class="link">Read the interactive report ↗</span>
+      <span class="link">Read about the research →</span>
     </div>
   </a>
+  <div class="three">{featured.map((p) => <PostCard post={p} />)}</div>
+  <p class="more"><a class="link" href={u('/log')}>All writing</a></p>
+</div></section>
+
+<!-- WORK -->
+<section id="work" class="work"><div class="wrap">
+  <h2 class="q"><span class="cup">☕</span>{home.work.question}</h2>
   <h3 class="sub">Programs &amp; events I designed and ran</h3>
   <div class="grid">
-    {programs.map((c) => {
-      const inner = (<>
-        <div class="ph" style={`background:${c.bg};color:${c.ink ?? inkFor(c.bg)}`}><span>{c.tile}</span></div>
-        <div class="pills">{c.tags.map((t) => <span class="pill">{t}</span>)}</div>
-        <h3>{c.title}</h3><p class="ex">{c.text}</p><div class="res" set:html={c.result} />
-      </>);
-      return c.link ? <a class="case" href={u(c.link)}>{inner}</a> : <div class="case">{inner}</div>;
-    })}
+    {programs.map((c) => (
+      <div class="case"><div class="ph" style={`background:${c.bg};color:${c.ink ?? inkFor(c.bg)}`}><span>{c.tile}</span></div>
+      <h4>{c.title}</h4><p class="ex">{c.text}</p><div class="res" set:html={c.result} /></div>
+    ))}
   </div>
   <h3 class="sub">Products I built and tested</h3>
-  <p class="subnote">Why a program lead builds too: building and testing products, my own and my clients’, is how I learned what founders actually go through.</p>
   <div class="grid">
     {ventures.map((c) => {
-      const inner = (<>
-        <div class="ph" style={`background:${c.bg};color:${c.ink ?? inkFor(c.bg)}`}><span>{c.tile}</span></div>
-        <div class="pills">{c.tags.map((t) => <span class="pill">{t}</span>)}</div>
-        <h3>{c.title}</h3><p class="ex">{c.text}</p><div class="res" set:html={c.result} />
-      </>);
+      const inner = (<><div class="ph" style={`background:${c.bg};color:${c.ink ?? inkFor(c.bg)}`}><span>{c.tile}</span></div>
+      <h4>{c.title}</h4><p class="ex">{c.text}</p><div class="res" set:html={c.result} /></>);
       return c.link ? <a class="case" href={u(c.link)}>{inner}</a> : <div class="case">{inner}</div>;
     })}
   </div>
+  <a class="book" href={u('/book')}>
+    <div class="mini-cover"><b>일의<br>진심</b></div>
+    <div><span class="note">Also: a book and 137 blog posts</span><h4>Team Leader’s Mistake Notes</h4><p>A 287-page business book I wrote and self-published in Korean (2022), now being shared chapter by chapter.</p></div>
+  </a>
 </div></section>
 
-<section id="book" class="ruled"><div class="wrap">
-  <div class="book">
-    <div class="cover" aria-hidden="true"><b>일의<br>진심</b><span>Hong-il Kim · Team Leader’s Mistake Notes</span></div>
-    <div>
-      <div class="pills"><span class="pill">Book</span><span class="pill">2022</span></div>
-      <h3 class="bt">Team Leader’s Mistake Notes</h3>
-      <p class="date" style="margin-top:8px">『일의 진심』 · a business book in Korean · 287 pages · self-published August 2022</p>
-      <p>A team leader’s honest notes from five years at a social venture accelerator, written for people who take their work and growth seriously. I wrote it the way I build products: I put 50 candidate topics in front of readers first, then wrote the book around the 32 the data said people needed.</p>
-      <ol class="chips"><li>Do the work excellently</li><li>Fail fast</li><li>Treat relationships with care</li><li>Fix my own problems</li><li>With the people I want to work with</li></ol>
-      <a class="link" href={u('/book')}>Read the book, chapter by chapter</a>
+<!-- CONNECT -->
+<section id="connect" class="connect"><div class="wrap conn-in">
+  <img class="conn-photo" src={u(connect.photo)} alt="Hong-il cheering with both arms up in a classroom">
+  <div>
+    <h2 class="q"><span class="cup">☕</span>{connect.question}</h2>
+    <p class="ctext">{connect.text}</p>
+    <div class="links">
+      {connect.instagram && <a class="lk" href={connect.instagram}><b>Instagram</b><span>Life and learning, in photos ↗</span></a>}
+      {connect.linkedin && <a class="lk" href={connect.linkedin}><b>LinkedIn</b><span>Career notes and ecosystem visits ↗</span></a>}
+      {connect.email && <a class="lk" href={`mailto:${connect.email}`}><b>Email</b><span>{connect.email}</span></a>}
+      <a class="lk" href={connect.blog}><b>Korean blog</b><span>137 posts on work and growth ↗</span></a>
     </div>
   </div>
 </div></section>
 
-<section id="archive" class="ruled"><div class="wrap">
-  <div class="arc">
-    <div><div class="n">137<i>.</i></div><p class="date">posts on my Korean blog, “A place serious about work and growth”</p></div>
-    <div>
-      <h3 style="font-size:28px;margin-bottom:12px">Years of thinking in public</h3>
-      <p style="margin:0 0 12px">Notes on work, startups and learning: HBR and IDEO reviews, business plans from my studio, and my MBA journey from application to Helsinki.</p>
-      <div class="chips">{blogCategories.map((c) => <span>{c}</span>)}</div>
-      <p style="margin-top:14px"><a class="link" href="https://blog.naver.com/kenswood">Visit the blog (Korean)</a></p>
-    </div>
-  </div>
+<!-- LATEST -->
+<section class="latest"><div class="wrap">
+  <div class="top"><h2>Fresh from the log</h2><a class="link" href={u('/log')}>All posts</a></div>
+  <div class="three">{latest.map((p) => <PostCard post={p} />)}</div>
 </div></section>
 </Base>
 
 <style>
-.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 22px}
-.feed :global(.lead){grid-column:span 2}
-@media(max-width:900px){.feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.feed{grid-template-columns:1fr}.feed :global(.lead){grid-column:auto}}
-.me-band{background:#ffe9a8}
-.me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
-.photo{position:relative;max-width:420px}
-.photo img{width:100%;aspect-ratio:1;object-fit:cover;object-position:40% 45%;border-radius:50%;border:6px solid var(--card)}
-.sticker{position:absolute;right:-4px;bottom:18px;background:var(--acc);color:#fff;font-weight:600;font-size:15px;border-radius:999px;padding:10px 16px;transform:rotate(-6deg)}
-.me h2{margin-bottom:18px}
-.me p{font-size:clamp(18px,1.8vw,21px);line-height:1.5;margin:0 0 16px;max-width:30em}
-.btn{display:inline-block;background:var(--ink);color:var(--bg);border-radius:999px;padding:13px 22px;font-weight:600;font-size:15px;margin-top:8px}
-.btn:hover{background:var(--acc)}
-@media(max-width:700px){.me{grid-template-columns:1fr}.photo{max-width:260px}}
-.research{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:clamp(14px,2vw,22px);margin-bottom:56px}
+.q{font-size:clamp(30px,4.2vw,48px);display:flex;align-items:center;gap:14px;margin-bottom:30px}
+.cup{display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:50%;background:var(--card);border:1px solid var(--rule);font-size:.7em;flex:none}
+/* hero */
+.hero{padding-block:clamp(28px,5vw,64px)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hello{font-size:clamp(20px,2vw,24px);font-weight:600;color:var(--acc);margin:0 0 10px}
+.hero h1{font-size:clamp(36px,5.2vw,62px);line-height:1.04;letter-spacing:-.025em}
+.hero .sub{font-size:clamp(18px,1.8vw,21px);color:var(--mute);margin:20px 0 18px;max-width:32em}
+.now{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:9px 16px;font-size:15px;margin:0 0 24px}
+.now .dot{width:9px;height:9px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 4px rgba(47,191,113,.18);flex:none}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:999px;padding:13px 22px;font-weight:600;font-size:15px}
+.btn:hover{background:var(--acc);border-color:var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.hero-photo{margin:0;position:relative}
+.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:200px 200px 16px 16px}
+.sticker{position:absolute;left:-10px;bottom:28px;background:var(--acc);color:#fff;font-weight:600;border-radius:999px;padding:10px 18px;transform:rotate(-7deg);box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}.hero-photo{max-width:340px;order:-1}}
+/* journey */
+.journey{background:#ffe9a8}
+.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative}
+.stops::before{content:"";position:absolute;left:8%;right:8%;top:calc(34% );border-top:2px dashed rgba(21,20,18,.35);z-index:0}
+.stop{position:relative;z-index:1;background:var(--card);border-radius:14px;padding:12px 12px 18px;box-shadow:0 10px 24px -18px rgba(0,0,0,.5)}
+.stop:nth-child(2){transform:translateY(18px)}
+.stop img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.stop-meta{display:flex;align-items:center;gap:10px;margin:14px 4px 6px}
+.num{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:600}
+.stop-meta b{font-size:22px;font-weight:600}
+.yrs{margin-left:auto;font-size:14px;color:var(--mute)}
+.stop p{margin:0 4px;font-size:16px;color:var(--mute)}
+@media(max-width:760px){.stops{grid-template-columns:1fr}.stops::before{display:none}.stop:nth-child(2){transform:none}}
+/* trust */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.stats div{padding:22px 18px 22px 0}
+.stats div+div{padding-left:18px;border-left:1px solid var(--rule)}
+.stats b{display:block;font-size:clamp(32px,4vw,46px);font-weight:500;color:var(--acc);line-height:1;margin-bottom:10px}
+.stats span{font-size:15px;color:var(--mute);line-height:1.4;display:block}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){padding-left:0;border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--rule)}}
+.places{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 48px}
+.places .note{margin-right:6px}
+.place{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+.qt{font-size:clamp(22px,2.4vw,28px);margin-bottom:20px}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.quote{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.quote:nth-child(odd){transform:rotate(-.6deg)}.quote:nth-child(even){transform:rotate(.5deg)}
+.quote p{margin:0;font:400 19px/1.5 Newsreader,Georgia,serif}
+.quote mark{background:linear-gradient(transparent 55%,#ffd84d 55%);color:inherit;padding:0 2px}
+.quote footer{display:flex;align-items:center;gap:12px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px;flex:none}
+.quote b{display:block;font-size:15px}.quote small{color:var(--mute);font-size:13px}
+@media(max-width:760px){.quotes{grid-template-columns:1fr}.quote{transform:none!important}}
+/* thinking */
+.thinking{border-top:1px solid var(--rule)}
+.research{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:clamp(14px,2vw,22px);margin-bottom:40px}
 .research img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
 .research h3{font-size:clamp(28px,3.4vw,42px);margin:4px 0 12px}
-.research p{margin:0 0 12px;color:var(--mute)}
+.research p{margin:0 0 14px;color:var(--mute)}
 .research:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 @media(max-width:760px){.research{grid-template-columns:1fr}}
-.sub{font-size:clamp(22px,2.4vw,28px);margin:8px 0 22px}
-.sub:not(:first-of-type){margin-top:56px}
-.subnote{color:var(--mute);margin:-12px 0 24px;max-width:40em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:40px 22px}
-.case .ph{border-radius:8px;aspect-ratio:4/3;display:flex;align-items:flex-end;padding:16px;font:600 clamp(22px,2.6vw,32px)/1 "DM Sans",sans-serif;letter-spacing:-.02em}
-.case h3{font-size:clamp(20px,1.7vw,23px);line-height:1.2}
-.case .ex{margin:8px 0 10px;color:var(--mute);font-size:16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-a.case:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.res{font-size:15px}
-.res :global(b){color:var(--acc);font-weight:600}
-.ruled{border-top:1px solid var(--rule)}
-.book{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.cover{aspect-ratio:2/3;background:#ffd84d;color:#111;border-radius:4px 10px 10px 4px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 10px 0 0 rgba(0,0,0,.08),0 18px 30px -18px rgba(0,0,0,.45);transform:rotate(-3deg)}
-.cover b{font:700 clamp(44px,6vw,60px)/1.05 "Noto Sans KR",sans-serif;letter-spacing:-.04em}
-.cover span{font-size:14px;font-weight:600}
-.bt{font-size:clamp(30px,3.6vw,42px)}
-.book p{max-width:36em}
-.chips{padding:0;margin:16px 0;display:flex;flex-wrap:wrap;gap:6px;list-style:none}
-.chips li,.chips span{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:7px 13px;font-size:14px}
-@media(max-width:640px){.book{grid-template-columns:1fr}.cover{max-width:220px;margin:0 auto 12px}}
-.arc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:end}
-.n{font-size:clamp(96px,16vw,180px);line-height:.85;font-weight:500;letter-spacing:-.05em}
-.n i{font-style:normal;color:var(--acc)}
-@media(max-width:700px){.arc{grid-template-columns:1fr}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 22px}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+.more{margin-top:28px}
+/* work */
+.work{border-top:1px solid var(--rule)}
+.sub{font-size:clamp(20px,2.2vw,26px);margin:6px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:30px 20px;margin-bottom:48px}
+.case .ph{border-radius:10px;aspect-ratio:16/10;display:flex;align-items:flex-end;padding:14px;font:600 clamp(20px,2.2vw,26px)/1 "DM Sans",sans-serif;letter-spacing:-.02em}
+.case h4{font-size:19px;font-weight:500;line-height:1.25;margin:14px 0 6px}
+.case .ex{margin:0 0 8px;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+a.case:hover h4{text-decoration:underline}
+.res{font-size:14px}.res :global(b){color:var(--acc);font-weight:600}
+.book{display:grid;grid-template-columns:90px minmax(0,1fr);gap:22px;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 22px}
+.mini-cover{aspect-ratio:2/3;background:#ffd84d;border-radius:3px 8px 8px 3px;display:grid;place-items:center;transform:rotate(-4deg);box-shadow:inset 6px 0 0 rgba(0,0,0,.08)}
+.mini-cover b{font:700 18px/1.1 "Noto Sans KR",sans-serif;text-align:center}
+.book h4{font-size:22px;font-weight:500;margin:4px 0}.book p{margin:0;color:var(--mute);font-size:16px}
+.book:hover h4{text-decoration:underline}
+/* connect */
+.connect{background:var(--ink);color:var(--bg)}
+.connect .cup{background:transparent;border-color:#3a3833}
+.conn-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.conn-photo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid #2a2926}
+.ctext{font-size:clamp(18px,1.8vw,21px);opacity:.85;margin:-10px 0 24px;max-width:30em}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lk{border:1px solid #3a3833;border-radius:14px;padding:16px 18px;display:block}
+.lk b{display:block;font-size:18px}.lk span{font-size:14px;opacity:.7}
+.lk:hover{background:var(--acc);border-color:var(--acc);color:#111}
+.lk:hover span{opacity:1}
+@media(max-width:760px){.conn-in{grid-template-columns:1fr}.conn-photo{max-width:240px}.links{grid-template-columns:1fr}}
+.latest{border-top:1px solid var(--rule)}
 </style>

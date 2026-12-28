@@ -1,0 +1,70 @@
+---
+import bot from '../data/bot.json';
+import home from '../data/home.json';
+import { u } from '../lib/u';
+const qs = bot.questions.map((q) => ({ ...q, link: q.link ? u(q.link) : '' }));
+---
+<div id="bot" data-qs={JSON.stringify(qs)}>
+  <div class="panel" id="botPanel" role="dialog" aria-label={bot.name} hidden>
+    <div class="ph">
+      <img src={u(home.hero.photo)} alt="">
+      <div><b>{bot.name}</b><small>Usually knows the answer</small></div>
+      <button type="button" class="x" id="botClose" aria-label="Close">×</button>
+    </div>
+    <div class="log" id="botLog" aria-live="polite"><div class="msg them">{bot.greeting}</div></div>
+    <div class="chips" id="botChips">{bot.questions.map((q, i) => <button type="button" data-i={i}>{q.q}</button>)}</div>
+  </div>
+  <div class="nudge" id="botNudge" hidden>{bot.nudge}</div>
+  <button type="button" class="fab" id="botFab" aria-expanded="false" aria-controls="botPanel" aria-label={`Open ${bot.name}`}>
+    <img src={u(home.hero.photo)} alt=""><span class="wave">👋</span>
+  </button>
+</div>
+<style>
+#bot{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;font-family:"DM Sans",system-ui,sans-serif}
+.fab{width:64px;height:64px;border-radius:50%;border:3px solid var(--card);padding:0;background:var(--acc);box-shadow:0 10px 24px -8px rgba(0,0,0,.45);cursor:pointer;position:relative;display:block;margin-left:auto}
+.fab img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:50%}
+.fab .wave{position:absolute;right:-6px;top:-6px;background:var(--card);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.fab:focus-visible,.chips button:focus-visible,.x:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.nudge{position:absolute;right:74px;bottom:14px;white-space:nowrap;background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:999px;font-size:14px;font-weight:500}
+.panel{position:absolute;right:0;bottom:78px;width:min(360px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:18px;box-shadow:0 24px 48px -20px rgba(0,0,0,.45);overflow:hidden}
+.panel[hidden],.nudge[hidden]{display:none}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--ink);color:var(--bg)}
+.ph img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 25%}
+.ph b{display:block;font-size:15px}.ph small{font-size:12px;opacity:.7}
+.x{margin-left:auto;background:none;border:0;color:inherit;font-size:26px;line-height:1;width:44px;height:44px;cursor:pointer}
+.log{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1}
+.msg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.45}
+.msg.them{background:var(--bg);border-top-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--ink);color:var(--bg);border-top-right-radius:4px;align-self:flex-end}
+.msg a{display:inline-block;margin-top:6px;font-weight:600;border-bottom:2px solid var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 14px;border-top:1px solid var(--rule)}
+.chips button{font:500 14px "DM Sans",sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:9px 13px;min-height:40px;cursor:pointer}
+.chips button:hover{border-color:var(--ink)}
+@media(max-width:560px){.nudge{display:none}}
+</style>
+<script>
+{
+  const root = document.getElementById('bot');
+  const qs = JSON.parse(root.dataset.qs || '[]');
+  const panel = document.getElementById('botPanel');
+  const fab = document.getElementById('botFab');
+  const log = document.getElementById('botLog');
+  const nudge = document.getElementById('botNudge');
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  const open = (v) => { panel.hidden = !v; fab.setAttribute('aria-expanded', String(v)); nudge.hidden = true; if (v) store.set('botSeen', '1'); };
+  fab.addEventListener('click', () => open(panel.hidden));
+  document.getElementById('botClose').addEventListener('click', () => { open(false); fab.focus(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { open(false); fab.focus(); } });
+  const add = (cls, text, link, linkText) => {
+    const m = document.createElement('div'); m.className = 'msg ' + cls; m.textContent = text;
+    if (link) { m.appendChild(document.createElement('br')); const a = document.createElement('a'); a.href = link; a.textContent = linkText + ' →'; m.appendChild(a); }
+    log.appendChild(m); log.scrollTop = log.scrollHeight;
+  };
+  document.getElementById('botChips').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const q = qs[+b.dataset.i]; add('me', q.q);
+    setTimeout(() => add('them', q.a, q.link, q.linkText), 350);
+  });
+  if (!store.get('botSeen')) setTimeout(() => { if (panel.hidden) nudge.hidden = false; }, 3500);
+}
+</script>
