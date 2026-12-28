@@ -13,7 +13,8 @@ const reviews = (await getCollection('posts', (p) => !p.data.draft && (p.data.ca
   <p class="lead">The programs, events and products I’ve worked on, and what I learned from each. Full project reviews are being added one by one.</p>
   {reviews.length > 0 && <><h2 class="sub">Project reviews</h2><div class="grid">{reviews.map((p) => <PostCard post={p} />)}</div></>}
   <h2 class="sub">Research</h2>
-  <div class="grid">{projects  <h2 class="sub">Programs &amp; events I designed and ran</h2>
+  <div class="grid">{projects.research.map((c) => <WorkCard c={c} />)}</div>
+  <h2 class="sub">Programs &amp; events I designed and ran</h2>
   <div class="grid">{projects.programs.map((c) => <WorkCard c={c} />)}</div>
   <h2 class="sub">Products I built and tested</h2>
   <div class="grid">{projects.products.map((c) => <WorkCard c={c} />)}</div>
@@ -22,6 +23,6 @@ const reviews = (await getCollection('posts', (p) => !p.data.draft && (p.data.ca
 <style>
 h1{font-size:clamp(40px,6vw,64px)}
 .lead{font-size:clamp(18px,1.8vw,21px);color:var(--mute);max-width:36em;margin:12px 0 32px}
-@media(max-width:760px){.sub{font-size:clamp(24px,2.8vw,32px);margin:8px 0 22px}
+.sub{font-size:clamp(24px,2.8vw,32px);margin:8px 0 22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-bottom:56px}
 </style>
