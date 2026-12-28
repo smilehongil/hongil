@@ -7,7 +7,7 @@ import { research, programs, ventures } from '../data/cases';
 import home from '../data/home.json';
 import { u } from '../lib/u';
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const latest = posts.slice(0, 7);
+const latest = posts.slice(0, 8);
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const count = (t: string) => posts.filter((p) => p.data.category === t || p.data.tags.includes(t)).length;
 const topics = home.topics.map((t) => [t, count(t)] as const).filter(([, n]) => n > 0);
