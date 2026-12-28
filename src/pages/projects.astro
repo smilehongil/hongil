@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { research, programs, ventures } from '../data/cases';
+import { u } from '../lib/u';
+const reviews = (await getCollection('posts', (p) => !p.data.draft && (p.data.category === 'Projects' || p.data.category === 'Smallest Test'))).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Projects — Hong’s Diary" description="Programs, events, research and products by Hong-il Kim.">
+<section style="padding-top:clamp(28px,4vw,48px)"><div class="wrap">
+  <h1>Projects</h1>
+  <p class="lead">The programs, events and products I’ve worked on, and what I learned from each. Full project reviews are being added one by one.</p>
+  <a class="research" href={u('/log/2026-12-16-the-real-product-is-access')}>
+    <img src={u(research.cover)} alt="Illustration of people crossing a stone bridge toward a village at sunrise">
+    <div><div class="pills"><span class="pill">Research</span><span class="pill">2026</span></div><h2>{research.title}</h2><p>{research.text}</p><p class="note">{research.meta}</p><span class="link">Read about the research →</span></div>
+  </a>
+  {reviews.length > 0 && <><h2 class="sub">Project reviews</h2><div class="grid">{reviews.map((p) => <PostCard post={p} />)}</div></>}
+  <h2 class="sub">Programs &amp; events I designed and ran</h2>
+  <div class="grid">{programs.map((c) => <WorkCard c={c} />)}</div>
+  <h2 class="sub">Products I built and tested</h2>
+  <div class="grid">{ventures.map((c) => <WorkCard c={c} />)}</div>
+</div></section>
+</Base>
+<style>
+h1{font-size:clamp(40px,6vw,64px)}
+.lead{font-size:clamp(18px,1.8vw,21px);color:var(--mute);max-width:36em;margin:12px 0 32px}
+.research{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:clamp(14px,2vw,22px);margin-bottom:48px}
+.research img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.research h2{font-size:clamp(26px,3.2vw,40px);margin:4px 0 12px}
+.research p{margin:0 0 12px;color:var(--mute)}
+@media(max-width:760px){.research{grid-template-columns:1fr}}
+.sub{font-size:clamp(24px,2.8vw,32px);margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:36px 22px;margin-bottom:56px}
+</style>

@@ -13,8 +13,8 @@
     {
       "q": "What is he best at?",
       "a": "Running startup programs end to end: sourcing founders, designing curricula, bringing in mentors and investors, and running events. He’s a service designer by training, so he builds programs from what founders actually experience.",
-      "link": "/#work",
-      "linkText": "See his work",
+      "link": "/projects",
+      "linkText": "See his projects",
       "emoji": "✨"
     },
     {
@@ -27,14 +27,14 @@
     {
       "q": "What is he looking for?",
       "a": "Program manager and program lead roles at accelerators, incubators, university venture programs and innovation hubs in Canada, plus collaborations with student startup communities.",
-      "link": "/now",
-      "linkText": "See his Now page",
+      "link": "/about",
+      "linkText": "Read his story",
       "emoji": "🔍"
     },
     {
       "q": "How can I say hi?",
       "a": "Easiest way: follow him on LinkedIn or Instagram and send a quick hello, or email smile.hongil@gmail.com. He replies to everyone.",
-      "link": "/#connect",
+      "link": "/#footer",
       "linkText": "Ways to say hi",
       "emoji": "👋"
     }

@@ -1,0 +1,18 @@
+---
+import { u, inkFor } from '../lib/u';
+const { c } = Astro.props;
+const Tag = c.link ? 'a' : 'div';
+---
+<Tag class="case" href={c.link ? u(c.link) : undefined}>
+  <div class="ph" style={`background:${c.bg};color:${c.ink ?? inkFor(c.bg)}`}><span>{c.tile}</span></div>
+  <div class="pills">{c.tags.map((t) => <span class="pill">{t}</span>)}</div>
+  <h4>{c.title}</h4><p class="ex">{c.text}</p><div class="res" set:html={c.result} />
+</Tag>
+<style>
+.case{display:block}
+.ph{border-radius:10px;aspect-ratio:4/3;display:flex;align-items:flex-end;padding:14px;font:600 clamp(20px,2.2vw,26px)/1 "DM Sans",sans-serif;letter-spacing:-.02em}
+h4{font-size:19px;font-weight:500;line-height:1.25;margin:4px 0 6px}
+.ex{margin:0 0 8px;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+a.case:hover h4{text-decoration:underline}
+.res{font-size:14px}.res :global(b){color:var(--acc);font-weight:600}
+</style>

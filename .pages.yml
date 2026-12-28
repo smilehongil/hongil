@@ -17,7 +17,7 @@ content:
         label: Category
         type: select
         options:
-          values: [Essays, Ecosystem, Smallest Test, Notes, Korean blog]
+          values: [Essays, Ecosystem, Projects, Smallest Test, Notes, Korean blog]
       - { name: tags, label: Tags, type: string, list: true }
       - { name: dek, label: "Summary (2–3 lines on the card)", type: text }
       - { name: cover, label: Cover photo, type: image }
@@ -31,21 +31,23 @@ content:
     path: src/data/home.json
     format: json
     fields:
-      - name: hero
-        label: Top of the page
+      - name: intro
+        label: Short intro (top)
         type: object
         fields:
           - { name: hello, label: Greeting, type: string }
-          - { name: headline, label: Headline, type: text }
-          - { name: sub, label: Short intro, type: text }
-          - { name: now, label: "Now status (update monthly)", type: string }
+          - { name: text, label: Intro text, type: text }
           - { name: photo, label: Photo, type: image }
           - { name: photoAlt, label: Photo description, type: string }
-      - name: journey
-        label: Journey (cities)
+      - { name: writingTitle, label: Writing section title, type: string }
+      - { name: projectsTitle, label: Projects section title, type: string }
+      - { name: topics, label: "Topic keywords (must match post tags or categories)", type: string, list: true }
+      - name: more
+        label: A little more about me
         type: object
         fields:
-          - { name: question, label: Section question, type: string }
+          - { name: title, type: string }
+          - { name: text, type: text }
           - name: stops
             label: Cities
             type: object
@@ -55,11 +57,6 @@ content:
               - { name: years, type: string }
               - { name: what, label: What I did, type: text }
               - { name: photo, type: image }
-      - name: trust
-        label: Trust (numbers and testimonials)
-        type: object
-        fields:
-          - { name: question, label: Section question, type: string }
           - name: stats
             label: Numbers
             type: object
@@ -67,39 +64,32 @@ content:
             fields:
               - { name: n, label: Number, type: string }
               - { name: label, label: What it means, type: string }
-          - { name: places, label: Places, type: string, list: true }
-          - { name: quotesTitle, label: Testimonials title, type: string }
+      - name: friends
+        label: Words from friends
+        type: object
+        fields:
+          - { name: title, type: string }
           - name: quotes
-            label: Testimonials
             type: object
             list: true
             fields:
               - { name: name, type: string }
               - { name: role, type: string }
+              - { name: photo, type: image }
               - { name: before, label: Text before highlight, type: text }
               - { name: highlight, label: Highlighted words, type: text }
               - { name: after, label: Text after highlight, type: text }
-      - name: thinking
-        label: Featured writing
-        type: object
-        fields:
-          - { name: question, label: Section question, type: string }
-          - { name: featured, label: "Featured post file names (without .md)", type: string, list: true }
-      - name: work
-        type: object
-        fields:
-          - { name: question, label: Section question, type: string }
       - name: connect
-        label: Stay in touch
+        label: Contact links
         type: object
         fields:
-          - { name: question, label: Section question, type: string }
-          - { name: text, type: text }
-          - { name: photo, type: image }
           - { name: linkedin, label: LinkedIn URL, type: string }
           - { name: instagram, label: Instagram URL, type: string }
-          - { name: email, label: Email (leave empty to hide), type: string }
+          - { name: email, label: Email, type: string }
           - { name: blog, label: Blog URL, type: string }
+          - { name: question, type: string }
+          - { name: text, type: text }
+          - { name: photo, type: image }
   - name: bot
     label: Guide bot
     type: file

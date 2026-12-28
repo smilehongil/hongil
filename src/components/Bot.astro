@@ -7,7 +7,7 @@ const qs = bot.questions.map((q) => ({ ...q, link: q.link ? u(q.link) : '' }));
 <div id="bot" data-qs={JSON.stringify(qs)}>
   <div class="panel" id="botPanel" role="dialog" aria-label={bot.name} hidden>
     <div class="ph">
-      <img src={u(home.hero.photo)} alt="">
+      <img src={u(home.intro.photo)} alt="">
       <div><b>{bot.name}</b><small><span class="live"></span>Replies in a blink</small></div>
       <button type="button" class="x" id="botClose" aria-label="Close">×</button>
     </div>
@@ -16,7 +16,7 @@ const qs = bot.questions.map((q) => ({ ...q, link: q.link ? u(q.link) : '' }));
   </div>
   <div class="nudge" id="botNudge" hidden>{bot.nudge}</div>
   <button type="button" class="fab" id="botFab" aria-expanded="false" aria-controls="botPanel" aria-label={`Open ${bot.name}`}>
-    <img src={u(home.hero.photo)} alt=""><span class="wave">👋</span>
+    <img src={u(home.intro.photo)} alt=""><span class="wave">👋</span>
   </button>
 </div>
 <style>
