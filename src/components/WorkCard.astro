@@ -1,18 +1,33 @@
 ---
-import { u, inkFor } from '../lib/u';
+import { u } from '../lib/u';
 const { c } = Astro.props;
 const Tag = c.link ? 'a' : 'div';
+const meta = [['Client', c.client], ['Role', c.role], ['Team', c.team], ['Date', c.date]];
+const story = [['Challenge', c.challenge], ['Action', c.action]];
 ---
 <Tag class="case" href={c.link ? u(c.link) : undefined}>
-  <div class="ph" style={`background:${c.bg};color:${c.ink ?? inkFor(c.bg)}`}><span>{c.tile}</span></div>
-  <div class="pills">{c.tags.map((t) => <span class="pill">{t}</span>)}</div>
-  <h4>{c.title}</h4><p class="ex">{c.text}</p><div class="res" set:html={c.result} />
+  <div class="head"><span class="dot" style={`background:${c.color}`}></span><h4>{c.name}</h4>{c.link && <span class="go" aria-hidden="true">→</span>}</div>
+  <dl class="meta">{meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v || '—'}</dd></div>)}</dl>
+  <dl class="story">
+    {story.map(([k, v]) => <div><dt>{k}</dt><dd>{v || '—'}</dd></div>)}
+    <div class="res"><dt>Result</dt><dd>{c.result || '—'}</dd></div>
+  </dl>
 </Tag>
 <style>
-.case{display:block}
-.ph{border-radius:10px;aspect-ratio:4/3;display:flex;align-items:flex-end;padding:14px;font:600 clamp(20px,2.2vw,26px)/1 "DM Sans",sans-serif;letter-spacing:-.02em}
-h4{font-size:19px;font-weight:500;line-height:1.25;margin:4px 0 6px}
-.ex{margin:0 0 8px;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.case{display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px 20px 20px}
+a.case:hover{border-color:var(--ink)}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+h4{font-size:20px;font-weight:500;line-height:1.2;margin:0}
+.go{margin-left:auto;font-size:18px}
 a.case:hover h4{text-decoration:underline}
-.res{font-size:14px}.res :global(b){color:var(--acc);font-weight:600}
+dl{margin:0}
+dt{font-size:12px;font-weight:600;text-transform:uppercase;color:var(--mute);letter-spacing:.02em}
+dd{margin:2px 0 0;font-size:15px;line-height:1.45}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.meta dd{font-size:14px}
+.story{display:grid;gap:12px;padding-top:14px;flex:1}
+.story dd{color:#3a3732}
+.res{margin-top:auto;background:var(--bg);border-radius:10px;padding:10px 12px}
+.res dd{color:var(--ink);font-weight:500}
 </style>

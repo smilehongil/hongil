@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import WorkCard from '../components/WorkCard.astro';
 import PostCard from '../components/PostCard.astro';
 import { getCollection } from 'astro:content';
-import { research, programs, ventures } from '../data/cases';
+import { research } from '../data/cases';
+import projects from '../data/projects.json';
 import { u } from '../lib/u';
 const reviews = (await getCollection('posts', (p) => !p.data.draft && (p.data.category === 'Projects' || p.data.category === 'Smallest Test'))).sort((a, b) => +b.data.date - +a.data.date);
 ---
@@ -17,9 +18,9 @@ const reviews = (await getCollection('posts', (p) => !p.data.draft && (p.data.ca
   </a>
   {reviews.length > 0 && <><h2 class="sub">Project reviews</h2><div class="grid">{reviews.map((p) => <PostCard post={p} />)}</div></>}
   <h2 class="sub">Programs &amp; events I designed and ran</h2>
-  <div class="grid">{programs.map((c) => <WorkCard c={c} />)}</div>
+  <div class="grid">{projects.programs.map((c) => <WorkCard c={c} />)}</div>
   <h2 class="sub">Products I built and tested</h2>
-  <div class="grid">{ventures.map((c) => <WorkCard c={c} />)}</div>
+  <div class="grid">{projects.products.map((c) => <WorkCard c={c} />)}</div>
 </div></section>
 </Base>
 <style>
@@ -31,5 +32,5 @@ h1{font-size:clamp(40px,6vw,64px)}
 .research p{margin:0 0 12px;color:var(--mute)}
 @media(max-width:760px){.research{grid-template-columns:1fr}}
 .sub{font-size:clamp(24px,2.8vw,32px);margin:8px 0 22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:36px 22px;margin-bottom:56px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-bottom:56px}
 </style>

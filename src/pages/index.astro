@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { getCollection } from 'astro:content';
-import { research, programs, ventures } from '../data/cases';
+import { research } from '../data/cases';
+import projects from '../data/projects.json';
 import home from '../data/home.json';
 import { u } from '../lib/u';
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
@@ -11,7 +12,7 @@ const latest = posts.slice(0, 9);
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const count = (t: string) => posts.filter((p) => p.data.category === t || p.data.tags.includes(t)).length;
 const topics = home.topics.map((t) => [t, count(t)] as const).filter(([, n]) => n > 0);
-const work = [...programs, ...ventures];
+const work = [...projects.programs, ...projects.products];
 const { intro, more, friends } = home;
 const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
 ---
@@ -144,8 +145,9 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 .research:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 @media(max-width:760px){.research{grid-template-columns:1fr}}
 .rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(3vw,16px) 12px;scroll-padding-inline:max(3vw,16px);scrollbar-width:thin}
-.rail .slot{flex:0 0 min(72vw,290px);scroll-snap-align:start;min-width:0}
-.rail .all{display:grid;place-items:center;border:1px dashed var(--ink);border-radius:10px;aspect-ratio:4/3;font-weight:600;font-size:20px}
+.rail .slot{flex:0 0 min(82vw,340px);scroll-snap-align:start;min-width:0;display:flex}
+.rail .slot > :global(*){width:100%}
+.rail .all{display:grid;place-items:center;border:1px dashed var(--ink);border-radius:14px;font-weight:600;font-size:20px;min-height:200px}
 .rail .all:hover{background:var(--ink);color:var(--bg)}
 @media (min-width:1300px){.rail{padding-inline:calc((100vw - 1240px)/2 + 3vw)}}
 /* topics */

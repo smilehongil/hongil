@@ -107,3 +107,29 @@ content:
           - { name: a, label: Answer, type: text }
           - { name: link, label: "Link (e.g. /about)", type: string }
           - { name: linkText, label: Link text, type: string }
+  - name: projects
+    label: Projects
+    type: file
+    path: src/data/projects.json
+    format: json
+    fields:
+      - name: programs
+        label: Programs and events
+        type: object
+        list: true
+        fields: &pf
+          - { name: name, type: string }
+          - { name: color, label: "Dot colour (e.g. #ff5a36)", type: string }
+          - { name: client, type: string }
+          - { name: role, type: string }
+          - { name: team, label: Team size, type: string }
+          - { name: date, type: string }
+          - { name: challenge, type: text }
+          - { name: action, type: text }
+          - { name: result, type: text }
+          - { name: link, label: "Link to a review post (optional, e.g. /log/my-post)", type: string }
+      - name: products
+        label: Products
+        type: object
+        list: true
+        fields: *pf

@@ -1,0 +1,38 @@
+{
+  "programs": [
+    { "name": "NEST accelerator", "color": "#1f3bd6", "client": "MYSC", "role": "Project leader", "team": "", "date": "2017–2022",
+      "challenge": "", "action": "Owned the full program cycle: proposals, promotion, sourcing startups, bringing in mentors, investors and government partners, operations, KPIs, budgets and reporting.",
+      "result": "30-startup portfolio raised ~$12M CAD" },
+    { "name": "HSC university program", "color": "#ffd84d", "client": "Hyundai Motor Group", "role": "Participant, then program lead", "team": "", "date": "Last 3 years of the program",
+      "challenge": "", "action": "Joined the university social innovation program as a participant, then ran it for its last three years.",
+      "result": "Alumni went on to found and join startups" },
+    { "name": "AVPN pitching conference", "color": "#85b7eb", "client": "AVPN", "role": "Event lead", "team": "15 (part-timers, interns, leadership, partners)", "date": "",
+      "challenge": "", "action": "Led a mixed team to plan and run a global startup pitching conference end to end.",
+      "result": "Delivered end to end" },
+    { "name": "Slush 2026 Meeting Area", "color": "#0f4c5c", "client": "Slush", "role": "Volunteer lead", "team": "7 international volunteers", "date": "Nov 2026",
+      "challenge": "", "action": "Recruited and led the volunteers running the Meeting Area, where founders and investors meet.",
+      "result": "50,000 founder–investor meetings facilitated" },
+    { "name": "Venture creation workshops", "color": "#ffb4a2", "client": "Students, startups and corporates", "role": "Facilitator", "team": "", "date": "2017–2022",
+      "challenge": "", "action": "Ran workshops on design thinking, customer discovery, lean startup and business modelling.",
+      "result": "100+ sessions, one for 3,000 participants" }
+  ],
+  "products": [
+    { "name": "Drop-by Shop", "color": "#ff5a36", "client": "Own experiment", "role": "Co-founder", "team": "3", "date": "", "link": "/log/smallest-test-1-drop-by-shop",
+      "challenge": "Could a Finnish shelf-rental second-hand shop work in Seoul, with no time or budget to build a shop?",
+      "action": "Tested the riskiest assumption first with a landing page, a survey and a pop-up in a shared office.",
+      "result": "38 interested, 10 sellers invited, real sales in ~10 days for ₩50,000" },
+    { "name": "Solve-it toolkit", "color": "#c8f0d8", "client": "Own product", "role": "Founder", "team": "", "date": "2021",
+      "challenge": "", "action": "Built a card-based toolkit that takes teams from defining a problem to validating a business idea, and ran pre-sales before producing it.",
+      "result": "~100 pre-purchasers before development" },
+    { "name": "Modern Workers clients", "color": "#151412", "client": "Jeclean, Thecom-C, Gallery360", "role": "Founder, product development consultant", "team": "", "date": "2023–2025",
+      "challenge": "", "action": "Needs finding, rapid prototyping, MVP tests and IR decks for an upcycling startup, an incubator’s education product and a hybrid exhibition model.",
+      "result": "$170k CAD raised across three clients" },
+    { "name": "Korean Red Cross", "color": "#efe8d6", "client": "Korean Red Cross", "role": "", "team": "", "date": "",
+      "challenge": "", "action": "Took the project from problem definition through product development and several rounds of MVP testing.",
+      "result": "A produced prototype" },
+    { "name": "Home-viewing reports", "color": "#2b2b2b", "client": "UBC MBA course and startup competition", "role": "Team member", "team": "4", "date": "Mar 2026", "link": "/log/2026-03-25-startup-competition",
+      "challenge": "International students often sign Vancouver leases without ever seeing the place.",
+      "action": "Modelled a service where gig workers visit and report on a home for about $30, through interviews and rough prototypes.",
+      "result": "Top 3 in class; reached the final of a ~50-team startup competition" }
+  ]
+}
