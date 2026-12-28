@@ -1,5 +1,5 @@
 ---
-import { u, inkFor } from '../lib/u';
+import { u } from '../lib/u';
 const { c, compact = false } = Astro.props;
 const Tag = c.link ? 'a' : 'div';
 const meta = [['Client', c.client], ['Role', c.role], ['Team', c.team], ['Date', c.date]];
@@ -9,7 +9,7 @@ const bg = c.color || '#e9e4d8';
 <Tag class:list={['case', { compact }]} href={c.link ? u(c.link) : undefined}>
   {c.photo
     ? <img class="ph" src={u(c.photo)} alt="" loading="lazy">
-    : <div class="ph tile" style={`background:${bg};color:${inkFor(bg)}`}><span>{c.name}</span></div>}
+    : <div class="ph tile" style={`background:${bg}`}></div>}
   <div class="body">
     {c.type && <span class="pill">{c.type}</span>}
     <h4>{c.name}{c.link && <span class="go" aria-hidden="true"> →</span>}</h4>
