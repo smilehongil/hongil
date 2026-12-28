@@ -137,6 +137,11 @@ content:
           - { name: action, type: text }
           - { name: result, type: text }
           - { name: link, label: "Link to a review post (optional, e.g. /log/my-post)", type: string }
+      - name: research
+        label: Research
+        type: object
+        list: true
+        fields: *pf
       - name: products
         label: Products
         type: object

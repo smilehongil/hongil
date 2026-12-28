@@ -1,9 +1,25 @@
 {
+  "research": [
+    {
+      "name": "The Real Product Is Access",
+      "type": "Independent research",
+      "photo": "/images/report-cover.jpg",
+      "color": "#c9b6e8",
+      "client": "Independent, advised by Prof. Tim Silk (UBC Sauder)",
+      "role": "Researcher",
+      "team": "Solo",
+      "date": "June–August 2026",
+      "challenge": "How do startup support programs in Canada attract strong founders?",
+      "action": "Interviewed 11 people at five venture support organizations: a university incubator, a global accelerator, a growth-stage program, a startup competition and an innovation hub.",
+      "result": "18 insights in an interactive report, with an AI kit programs can use on themselves",
+      "link": "/log/2026-12-16-the-real-product-is-access"
+    }
+  ],
   "programs": [
     {
       "name": "NEST accelerator",
       "type": "Accelerator program",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=900&q=70&auto=format&fit=crop",
       "color": "#1f3bd6",
       "client": "MYSC",
       "role": "Project leader",
@@ -16,7 +32,7 @@
     {
       "name": "HSC university program",
       "type": "University startup program",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=900&q=70&auto=format&fit=crop",
       "color": "#ffd84d",
       "client": "Hyundai Motor Group",
       "role": "Participant, then program lead",
@@ -29,7 +45,7 @@
     {
       "name": "AVPN pitching conference",
       "type": "Pitching conference",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1560523160-754a9e25c68f?w=900&q=70&auto=format&fit=crop",
       "color": "#85b7eb",
       "client": "AVPN",
       "role": "Event lead",
@@ -55,7 +71,7 @@
     {
       "name": "Venture creation workshops",
       "type": "Workshops",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1586936893354-362ad6ae47ba?w=900&q=70&auto=format&fit=crop",
       "color": "#ffb4a2",
       "client": "Students, startups and corporates",
       "role": "Facilitator",
@@ -84,7 +100,7 @@
     {
       "name": "Solve-it toolkit",
       "type": "Product · toolkit",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1646809020745-9f128818262a?w=900&q=70&auto=format&fit=crop",
       "color": "#c8f0d8",
       "client": "Own product",
       "role": "Founder",
@@ -97,7 +113,7 @@
     {
       "name": "Modern Workers clients",
       "type": "Business studio",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1573164574572-cb89e39749b4?w=900&q=70&auto=format&fit=crop",
       "color": "#151412",
       "client": "Jeclean, Thecom-C, Gallery360",
       "role": "Founder, product development consultant",
@@ -110,7 +126,7 @@
     {
       "name": "Korean Red Cross",
       "type": "Service design",
-      "photo": "",
+      "photo": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=900&q=70&auto=format&fit=crop",
       "color": "#efe8d6",
       "client": "Korean Red Cross",
       "role": "",
