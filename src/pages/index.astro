@@ -57,15 +57,18 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 <!-- 5. MORE ABOUT ME -->
 <section id="more" class="more"><div class="wrap">
   <div class="top"><h2>{more.title}</h2><a class="link" href={u('/about')}>Read my story</a></div>
-  <p class="mtext">{more.text}</p>
-  <div class="stops">
-    {more.stops.map((s, i) => (
-      <div class="stop">
-        <img src={u(s.photo)} alt={s.city} loading="lazy">
-        <div class="stop-meta"><span class="num">{i + 1}</span><b>{s.city}</b><span class="yrs">{s.years}</span></div>
-        <p>{s.what}</p>
-      </div>
-    ))}
+  <div class="how">
+    <div class="principles">
+      <p class="note">{more.principlesTitle}</p>
+      {more.principles.map((p) => <p class="pr"><b>{p.strong}</b><span>{p.rest}</span></p>)}
+      <p class="closing">{more.closing}</p>
+    </div>
+    <div class="expertise">
+      <p class="note">{more.expertiseTitle}</p>
+      {more.expertise.map((e, i) => (
+        <div class="ex-item"><span class="exn">0{i + 1}</span><div><h3>{e.title}</h3><p>{e.proof}</p><p class="out">{e.outcome}</p></div></div>
+      ))}
+    </div>
   </div>
   <div class="stats">{more.stats.map((s) => <div><b>{s.n}</b><span>{s.label}</span></div>)}</div>
 </div></section>
@@ -157,22 +160,28 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 .tpills a:hover{background:var(--acc);border-color:var(--acc);color:#111}
 .tpills sup{font-size:.5em;margin-left:4px;opacity:.6}
 /* more */
-.more{background:#ffe9a8}
-.mtext{font-size:19px;margin:-10px 0 28px;max-width:36em}
-.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:32px}
-.stop{background:var(--card);border-radius:14px;padding:12px 12px 18px;box-shadow:0 10px 24px -18px rgba(0,0,0,.5)}
-.stop img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
-.stop-meta{display:flex;align-items:center;gap:10px;margin:14px 4px 6px}
-.num{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:600}
-.stop-meta b{font-size:22px;font-weight:600}
-.yrs{margin-left:auto;font-size:14px;color:var(--mute)}
-.stop p{margin:0 4px;font-size:16px;color:var(--mute)}
-@media(max-width:760px){.stops{grid-template-columns:1fr}}
+.more{border-top:1px solid var(--rule)}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;margin-bottom:36px}
+.principles{background:#6a86f5;color:#fff;border-radius:16px;padding:clamp(24px,3vw,40px)}
+.principles .note{color:#fff;opacity:.8;margin:0 0 18px}
+.pr{margin:0 0 20px;line-height:1.2}
+.pr b{display:block;font-size:clamp(26px,3vw,36px);font-weight:600;letter-spacing:-.02em}
+.pr span{display:block;font-size:clamp(19px,2vw,24px);opacity:.92;margin-top:4px}
+.closing{margin:28px 0 0;font-size:17px;opacity:.92}
+.expertise{border:1px solid var(--rule);background:var(--card);border-radius:16px;padding:clamp(24px,3vw,40px)}
+.expertise .note{margin:0 0 6px}
+.ex-item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:18px 0;border-top:1px solid var(--rule)}
+.ex-item:first-of-type{border-top:0}
+.exn{font-size:14px;font-weight:600;color:#6a86f5;padding-top:6px}
+.ex-item h3{font-size:clamp(20px,2vw,24px);margin:0 0 6px}
+.ex-item p{margin:0;font-size:15px;color:var(--mute)}
+.ex-item .out{margin-top:8px;font-size:17px;font-weight:600;color:#4a68e0}
+@media(max-width:860px){.how{grid-template-columns:1fr}}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
 .stats div{padding:20px 16px 4px 0}
-.stats div+div{padding-left:16px;border-left:1px solid rgba(21,20,18,.2)}
+.stats div+div{padding-left:16px;border-left:1px solid var(--rule)}
 .stats b{display:block;font-size:clamp(30px,3.6vw,42px);font-weight:500;color:var(--acc);line-height:1;margin-bottom:8px}
-.stats span{font-size:15px;color:#4a463e;line-height:1.4;display:block}
+.stats span{font-size:15px;color:var(--mute);line-height:1.4;display:block}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){padding-left:0;border-left:0}}
 /* friends */
 .quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}

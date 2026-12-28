@@ -23,25 +23,38 @@
   ],
   "more": {
     "title": "A little more about me",
-    "text": "My path so far, in three cities. Every step has been about learning to help founders better.",
-    "stops": [
+    "principlesTitle": "How I work",
+    "principles": [
       {
-        "city": "Seoul",
-        "years": "2017–2025",
-        "what": "Ran 7 accelerator programs for 130 startups at MYSC, then my own product studio.",
-        "photo": "/images/hero.jpg"
+        "strong": "Going into the field",
+        "rest": "rather than sitting at a desk,"
       },
       {
-        "city": "Vancouver",
-        "years": "2025–",
-        "what": "MBA at UBC Sauder. VP Communications. Research on Canada’s venture support programs.",
-        "photo": "/images/ig/p09_18094757390215019.jpg"
+        "strong": "Validating ideas",
+        "rest": "rather than just talking,"
       },
       {
-        "city": "Helsinki",
-        "years": "2026",
-        "what": "Exchange at Aalto University. Volunteer lead in the Meeting Area at Slush.",
-        "photo": "/images/ig/p00_18084746198367178.jpg"
+        "strong": "Small successes",
+        "rest": "rather than big strategies."
+      }
+    ],
+    "closing": "By doing so, I strive to drive business innovation.",
+    "expertiseTitle": "Three areas of expertise",
+    "expertise": [
+      {
+        "title": "New Business Development",
+        "proof": "7+ years in business innovation and acceleration",
+        "outcome": "Creating practical value"
+      },
+      {
+        "title": "Adaptive Management",
+        "proof": "100+ projects, from global corporate innovation programs to local events",
+        "outcome": "Turning challenges into opportunities"
+      },
+      {
+        "title": "Collaboration-Oriented Leadership",
+        "proof": "Published a book on teamship, certified in facilitation, led diverse teams",
+        "outcome": "Bringing out everyone’s potential"
       }
     ],
     "stats": [

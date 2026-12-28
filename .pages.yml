@@ -47,16 +47,22 @@ content:
         type: object
         fields:
           - { name: title, type: string }
-          - { name: text, type: text }
-          - name: stops
-            label: Cities
+          - { name: principlesTitle, label: Principles label, type: string }
+          - name: principles
             type: object
             list: true
             fields:
-              - { name: city, type: string }
-              - { name: years, type: string }
-              - { name: what, label: What I did, type: text }
-              - { name: photo, type: image }
+              - { name: strong, label: Bold line, type: string }
+              - { name: rest, label: Second line, type: string }
+          - { name: closing, label: Closing line, type: string }
+          - { name: expertiseTitle, label: Expertise label, type: string }
+          - name: expertise
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string }
+              - { name: proof, type: text }
+              - { name: outcome, type: string }
           - name: stats
             label: Numbers
             type: object
