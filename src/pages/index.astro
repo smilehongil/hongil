@@ -144,12 +144,11 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 .research p{margin:0 0 14px;color:var(--mute)}
 .research:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 @media(max-width:760px){.research{grid-template-columns:1fr}}
-.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(3vw,16px) 12px;scroll-padding-inline:max(3vw,16px);scrollbar-width:thin}
+.rail{--edge:max(max(3vw,16px),calc((100vw - 1240px)/2 + max(3vw,16px)));display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--edge) 12px;scroll-padding-inline:var(--edge);scrollbar-width:thin}
 .rail .slot{flex:0 0 min(82vw,340px);scroll-snap-align:start;min-width:0;display:flex}
 .rail .slot > :global(*){width:100%}
 .rail .all{display:grid;place-items:center;border:1px dashed var(--ink);border-radius:14px;font-weight:600;font-size:20px;min-height:200px}
 .rail .all:hover{background:var(--ink);color:var(--bg)}
-@media (min-width:1300px){.rail{padding-inline:calc((100vw - 1240px)/2 + 3vw)}}
 /* topics */
 .topics{background:var(--ink);color:var(--bg)}
 .topics h2{margin-bottom:24px}
