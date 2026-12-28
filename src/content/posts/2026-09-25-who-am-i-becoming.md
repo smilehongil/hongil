@@ -2,7 +2,7 @@
 title: "Who am I becoming?"
 date: 2026-09-25
 category: Essays
-tags: [MBA, Global South]
+tags: [UBC MBA, Global South]
 dek: "Africa, Latin America, friends from more than 30 countries. Looking back at my MBA, I’m starting to see why diversity keeps showing up in my life."
 cover: /images/ig/p14_18073234259273699.jpg
 tile: "#ff5a36"
