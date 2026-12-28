@@ -18,14 +18,14 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 <Base title="Hong’s Diary — Hong-il Kim" hideHello>
 
 <!-- 1. INTRO -->
-<section class="intro"><div class="wrap intro-in">
+<section class="intro"><div class="wrap"><div class="intro-in">
   <img class="avatar" src={u(intro.photo)} alt={intro.photoAlt}>
   <div>
     <p class="hello">{intro.hello}</p>
     <p class="itext">{intro.text}</p>
     <p class="ilinks"><a class="link" href={u('/about')}>More about me</a><a class="link" href="#more">My path in three cities</a></p>
   </div>
-</div></section>
+</div></div></section>
 
 <!-- 2. WRITING -->
 <section class="writing"><div class="wrap">
@@ -114,7 +114,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 /* intro */
 .intro{padding-block:clamp(28px,4vw,48px) clamp(20px,3vw,32px);border-bottom:1px solid var(--rule)}
 .intro-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center;max-width:980px}
-.avatar{width:clamp(96px,12vw,140px);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 28%;border:5px solid var(--card);box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+.avatar{width:clamp(96px,12vw,140px);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 30%;border:5px solid var(--card);box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
 .hello{font-size:clamp(24px,2.8vw,34px);font-weight:500;margin:0 0 8px;letter-spacing:-.015em}
 .itext{font-size:clamp(17px,1.6vw,19px);line-height:1.55;color:#3a3732;margin:0 0 12px;max-width:44em}
 .ilinks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;font-size:15px}
