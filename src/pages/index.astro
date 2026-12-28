@@ -7,7 +7,7 @@ import { research, programs, ventures } from '../data/cases';
 import home from '../data/home.json';
 import { u } from '../lib/u';
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const latest = posts.slice(0, 8);
+const latest = posts.slice(0, 9);
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const count = (t: string) => posts.filter((p) => p.data.category === t || p.data.tags.includes(t)).length;
 const topics = home.topics.map((t) => [t, count(t)] as const).filter(([, n]) => n > 0);
@@ -30,7 +30,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 <!-- 2. WRITING -->
 <section class="writing"><div class="wrap">
   <div class="top"><h2>{home.writingTitle}</h2><a class="link" href={u('/log')}>All writing</a></div>
-  <div class="feed">{latest.map((p, i) => <PostCard post={p} lead={i === 0} />)}</div>
+  <div class="feed">{latest.map((p) => <PostCard post={p} />)}</div>
 </div></section>
 
 <!-- 3. PROJECTS -->
@@ -122,9 +122,8 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 @media(max-width:560px){.intro-in{align-items:start}.photo{width:76px}}
 /* writing */
 .feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 22px}
-.feed :global(.lead){grid-column:span 2}
 @media(max-width:900px){.feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.feed{grid-template-columns:1fr}.feed :global(.lead){grid-column:auto}}
+@media(max-width:560px){.feed{grid-template-columns:1fr}}
 /* projects */
 .projects{border-top:1px solid var(--rule)}
 .arrows{display:flex;gap:8px}
