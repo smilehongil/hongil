@@ -39,7 +39,7 @@ section{padding-block:clamp(44px,6vw,80px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header.site{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
 header.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;min-height:68px}
-.mark{font:500 clamp(22px,2.6vw,28px)/1 "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.mark{font:600 clamp(22px,2.6vw,28px)/1 "DM Sans",sans-serif;text-transform:none;letter-spacing:-.03em}
 .mark i{font-style:normal;color:var(--acc)}
 header.site nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:15px;font-weight:500}
 header.site nav a{padding-block:10px}
@@ -48,7 +48,7 @@ header.site .cta{border:1px solid var(--ink);border-radius:999px;padding:9px 16p
 header.site .cta:hover{background:var(--ink);color:var(--bg)}
 footer.site{background:var(--ink);color:var(--bg);padding-block:clamp(48px,6vw,80px) 28px}
 .ftop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
-.fmark{font:500 clamp(26px,3vw,36px)/1 "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.fmark{font:600 clamp(26px,3vw,36px)/1 "DM Sans",sans-serif;letter-spacing:-.03em}
 .fmark i{font-style:normal;color:var(--acc)}
 .ftop p{margin:18px 0 0;max-width:28em;opacity:.8;font-size:16px;line-height:1.6}
 .social{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -62,14 +62,14 @@ footer.site{background:var(--ink);color:var(--bg);padding-block:clamp(48px,6vw,8
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="mark" href={u('/')}>Hong’s Diary<i>.</i></a>
+  <a class="mark" href={u('/')}>hong’s diary<i>.</i></a>
   <nav><a href={u('/log')}>Writing</a><a href={u('/projects')}>Projects</a><a href={u('/book')}>Book</a><a href={u('/about')}>About</a><a class="cta" href="#footer">Say hello</a></nav>
 </div></header>
 <slot />
 <footer class="site" id="footer"><div class="wrap">
   <div class="ftop">
     <div>
-      <a class="fmark" href={u('/')}>Hong’s Diary<i>.</i></a>
+      <a class="fmark" href={u('/')}>hong’s diary<i>.</i></a>
       <p>Hi, I’m Hong-il (Tube) Kim. I design and run programs, events and communities that help founders move faster. Say hello anytime — I read every message.</p>
     </div>
     <div class="social">

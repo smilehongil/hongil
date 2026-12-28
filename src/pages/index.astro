@@ -19,11 +19,11 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 
 <!-- 1. INTRO -->
 <section class="intro"><div class="wrap"><div class="intro-in">
-  <img class="avatar" src={u(intro.photo)} alt={intro.photoAlt}>
+  <figure class="polaroid"><img src={u(intro.photo)} alt={intro.photoAlt}><figcaption>that’s me!</figcaption></figure>
   <div>
     <p class="hello">{intro.hello}</p>
     <p class="itext">{intro.text}</p>
-    <p class="ilinks"><a class="link" href={u('/about')}>More about me</a><a class="link" href="#more">My path in three cities</a></p>
+    <p class="ilinks"><a class="link" href={u('/about')}>More about me</a></p>
   </div>
 </div></div></section>
 
@@ -112,13 +112,16 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 
 <style>
 /* intro */
-.intro{padding-block:clamp(28px,4vw,48px) clamp(20px,3vw,32px);border-bottom:1px solid var(--rule)}
-.intro-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center;max-width:980px}
-.avatar{width:clamp(96px,12vw,140px);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 30%;border:5px solid var(--card);box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
-.hello{font-size:clamp(24px,2.8vw,34px);font-weight:500;margin:0 0 8px;letter-spacing:-.015em}
-.itext{font-size:clamp(17px,1.6vw,19px);line-height:1.55;color:#3a3732;margin:0 0 12px;max-width:44em}
-.ilinks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;font-size:15px}
-@media(max-width:560px){.intro-in{grid-template-columns:1fr}}
+.intro{background:#cfe3ff;padding-block:clamp(18px,2.4vw,28px)}
+.intro-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center;max-width:960px}
+.polaroid{margin:0;background:#fff;padding:7px 7px 0;border-radius:4px;box-shadow:0 10px 22px -12px rgba(0,0,0,.45);transform:rotate(-4deg);width:clamp(92px,10vw,124px);position:relative}
+.polaroid::before{content:"";position:absolute;top:-9px;left:50%;width:44px;height:16px;margin-left:-22px;background:rgba(255,216,77,.85);transform:rotate(3deg)}
+.polaroid img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 30%;display:block}
+.polaroid figcaption{font:500 13px/1 "DM Sans",sans-serif;text-align:center;padding:7px 0 8px;color:#151412}
+.hello{font-size:clamp(20px,2.2vw,26px);font-weight:500;margin:0 0 6px;letter-spacing:-.015em}
+.itext{font-size:clamp(15px,1.4vw,17px);line-height:1.5;color:#26303d;margin:0 0 8px;max-width:46em}
+.ilinks{margin:0;font-size:14px}
+@media(max-width:560px){.intro-in{grid-template-columns:auto minmax(0,1fr);align-items:start}.polaroid{width:84px}}
 /* writing */
 .feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 22px}
 .feed :global(.lead){grid-column:span 2}
