@@ -135,6 +135,7 @@
         "Program Design",
         "Project Management",
         "Event Operations",
+        "Facilitation",
         "Startup Sourcing",
         "Stakeholder Engagement",
         "Mentor & Investor Relations",
@@ -146,17 +147,13 @@
       "group": "Building products",
       "items": [
         "Customer Discovery",
+        "Rapid Prototyping",
         "MVP Validation",
-        "Product & Service Design",
-        "Facilitation"
-      ]
-    },
-    {
-      "group": "Working with people",
-      "items": [
-        "Clear Communication",
-        "Inclusive Teamwork",
-        "Team Leadership"
+        "Business Modeling",
+        "Financial Modeling",
+        "Market Analysis",
+        "Go-to-Market",
+        "Fundraising"
       ]
     }
   ]
