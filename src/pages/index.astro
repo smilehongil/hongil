@@ -40,28 +40,15 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
   <div class="hstats">{more.stats.map((st) => <div><b>{st.n}</b><span>{st.label}</span></div>)}</div>
 </div></section>
 
-<!-- 2. BACKGROUND -->
-<section class="background"><div class="wrap">
-  <div class="secwrap"><h2>{home.backgroundTitle}</h2>{home.backgroundDek && <p class="secdek">{home.backgroundDek}</p>}</div>
-  <div class="cred">
-        <div class="places">{more.places.map((p) => <div>{p.logo && <img class="plogo" src={u(p.logo)} alt={`${p.name} logo`} loading="lazy">}<h3>{p.name}</h3><p class="pw">{p.what}</p><p class="py">{p.why}</p></div>)}</div>
-  </div>
-  <div class="cred">
-    <p class="note">{more.partnersTitle}</p>
-    <div class="partners">{more.partners.map((p) => <div>{p.logo ? <img class="tlogo" src={u(p.logo)} alt={p.name} loading="lazy"> : <b>{p.name}</b>}<span>{p.what}</span></div>)}</div>
-  </div>
+<!-- 2. LOGO STRIP -->
+<section class="logos"><div class="wrap">
+  <a class="lstrip" href={u('/about#background')} aria-label="Where I've learned and worked, and the partners I ran programs with">
+    <span class="llabel">Learned and worked at · ran programs with</span>
+    <span class="lrow">{[...more.places, ...more.partners].map((p) => <img src={u(p.logo)} alt={p.name} title={`${p.name}: ${p.what}`} loading="lazy">)}</span>
+  </a>
 </div></section>
 
-<!-- 3. SELECTED WORK -->
-<section class="projects" id="work"><div class="wrap">
-  <div class="top"><div><h2>{home.projectsTitle}</h2>{home.projectsDek && <p class="secdek">{home.projectsDek}</p>}</div>
-    <div class="arrows"><button type="button" data-rail="workRail" data-dir="-1" aria-label="Previous projects">←</button><button type="button" data-rail="workRail" data-dir="1" aria-label="Next projects">→</button></div>
-  </div>
-</div>
-<div class="rail" id="workRail" aria-label="Projects">{work.map((c) => <div class="slot"><WorkCard c={c} compact /></div>)}<a class="slot all" href={u('/projects')}><span>All projects →</span></a></div>
-</section>
-
-<!-- 4. HOW I WORK -->
+<!-- 3. HOW I WORK -->
 <section id="more" class="more"><div class="wrap">
   <div class="top"><div><h2>{more.title}</h2>{more.dek && <p class="secdek">{more.dek}</p>}</div><a class="link" href={u('/about')}>Read my story</a></div>
   <div class="how">
@@ -78,6 +65,15 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
     </div>
   </div>
 </div></section>
+
+<!-- 4. SELECTED WORK -->
+<section class="projects" id="work"><div class="wrap">
+  <div class="top"><div><h2>{home.projectsTitle}</h2>{home.projectsDek && <p class="secdek">{home.projectsDek}</p>}</div>
+    <div class="arrows"><button type="button" data-rail="workRail" data-dir="-1" aria-label="Previous projects">←</button><button type="button" data-rail="workRail" data-dir="1" aria-label="Next projects">→</button></div>
+  </div>
+</div>
+<div class="rail" id="workRail" aria-label="Projects">{work.map((c) => <div class="slot"><WorkCard c={c} compact /></div>)}<a class="slot all" href={u('/projects')}><span>All projects →</span></a></div>
+</section>
 
 <!-- 5. SKILLS -->
 <section class="topics"><div class="wrap">
@@ -172,7 +168,13 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 .hstats b{display:block;font-size:clamp(32px,3.6vw,48px);font-weight:500;color:var(--acc);line-height:1;margin-bottom:10px}
 .hstats span{display:block;font-size:15px;line-height:1.4;opacity:.75}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr}.photo{order:-1;width:140px}.hstats{grid-template-columns:repeat(2,minmax(0,1fr))}.hstats div:nth-child(3){padding-left:0;border-left:0}}
-.background{padding-bottom:clamp(24px,3vw,40px)}
+.logos{padding-block:clamp(36px,4vw,56px);border-bottom:1px solid var(--rule)}
+.lstrip{display:block}
+.llabel{display:block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:22px}
+.lrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 40px}
+.lrow img{height:34px;width:auto;max-width:180px;object-fit:contain;opacity:.75;transition:opacity .15s}
+.lstrip:hover .lrow img{opacity:1}
+@media(max-width:700px){.lrow{justify-content:flex-start;gap:22px 28px}.lrow img{height:26px}}
 /* writing */
 .feed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:52px 24px}
 @media(max-width:1100px){.feed{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -207,7 +209,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 .tpills a:hover{background:var(--acc);border-color:var(--acc);color:#111}
 .tpills sup{font-size:.5em;margin-left:4px;opacity:.6}
 /* more */
-.more{border-top:1px solid var(--rule)}
+.more{}
 .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;margin-bottom:48px}
 .principles{background:#6a86f5;color:#fff;border-radius:16px;padding:clamp(24px,3vw,40px)}
 .principles .note{color:#fff;opacity:.8;margin:0 0 18px}
@@ -224,22 +226,6 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 .ex-item p{margin:0;font-size:15px;color:var(--mute)}
 .ex-item .out{margin-top:8px;font-size:17px;font-weight:600;color:#4a68e0}
 @media(max-width:860px){.how{grid-template-columns:1fr}}
-.cred{margin-bottom:44px}
-.cred .note{margin:0 0 16px}
-.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
-.places div{padding:20px 20px 4px 0}
-.places div+div{padding-left:20px;border-left:1px solid var(--rule)}
-.plogo{display:block;height:44px;width:auto;max-width:170px;object-fit:contain;object-position:left center;margin-bottom:16px;opacity:.9}
-.places h3{font-size:clamp(18px,1.6vw,21px);line-height:1.25;margin:0 0 8px}
-.places .pw{margin:0;font-size:15px;line-height:1.4}
-.places .py{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--mute)}
-.partners{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.partners div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
-.tlogo{display:block;height:34px;width:auto;max-width:100%;object-fit:contain;object-position:left center;opacity:.9}
-.partners b{display:block;font-size:17px;font-weight:600;line-height:1.2;margin-bottom:6px}
-.partners span{display:block;font-size:13px;line-height:1.35;color:var(--mute)}
-@media(max-width:1000px){.places{grid-template-columns:repeat(2,minmax(0,1fr))}.places div:nth-child(3){padding-left:0;border-left:0}.partners{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){.places{grid-template-columns:1fr}.places div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}.partners{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
 .stats div{padding:20px 16px 4px 0}
 .stats div+div{padding-left:16px;border-left:1px solid var(--rule)}

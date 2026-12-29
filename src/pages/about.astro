@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { u } from '../lib/u';
+import Credentials from '../components/Credentials.astro';
+import home from '../data/home.json';
 const traj = [
   ['Aug–Dec 2026', 'Aalto University, Helsinki', 'Exchange semester, to learn how great international startup events are made. Volunteer lead for the Meeting Area at Slush 2026: seven international volunteers, 50,000 founder–investor meetings.'],
   ['Dec 2025–Mar 2026', 'University of Cape Town GSB, South Africa', 'Global Immersion Experience: a consulting project on the loyalty program of the V&A Waterfront.'],
@@ -30,6 +32,12 @@ const facts = [
   <div class="photo"><img src={u('/images/hero.jpg')} alt="Hong-il at a standing desk in the MYSC office, Seoul"><span class="sticker">Seoul, MYSC days</span></div>
 </div></section>
 
+<section id="background"><div class="wrap">
+  <h2>{home.backgroundTitle}</h2>
+  <p class="bgdek">{home.backgroundDek}</p>
+  <Credentials />
+</div></section>
+
 <section class="dark"><div class="wrap">
   <h2>Trajectory</h2>
   {traj.map(([w, h, p]) => <div class="row"><div class="when">{w}</div><div><h3><span class="dot"></span>{h}</h3><p>{p}</p></div></div>)}
@@ -46,6 +54,7 @@ const facts = [
 </div></section>
 </Base>
 <style>
+.bgdek{margin:-6px 0 28px;font-size:18px;color:var(--mute);max-width:36em}
 .cta-band{background:#ffe9a8}
 .cta-band p{font-size:19px;margin:-12px 0 20px}
 .btn{display:inline-block;background:var(--ink);color:var(--bg);border-radius:999px;padding:13px 22px;font-weight:600;font-size:15px}
