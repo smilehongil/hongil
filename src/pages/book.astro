@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { u } from '../lib/u';
+import Reviews from '../components/Reviews.astro';
+import book from '../data/book.json';
 const parts = [
   ['0', '먼저 읽은 사람들', 'Early readers'],
   ['1', '일은 탁월하게', 'Do the work excellently'],
@@ -16,11 +18,12 @@ const parts = [
   <div>
     <div class="pills"><span class="pill">Book</span><span class="pill">2022</span></div>
     <h1>Team Leader’s Mistake Notes</h1>
-    <p class="date">『일의 진심』 · a business book in Korean · 287 pages · self-published August 2022</p>
+    <p class="date">『일의 진심』 · {book.subtitle} · a business book in Korean · 287 pages · self-published August 2022</p>
     <p>A team leader’s honest notes from five years at a social venture accelerator: performance, project management and a growth mindset, written for people who take their work and their growth seriously. I wrote it the way I build products: I put 50 candidate topics in front of readers first, then wrote the book around the 32 the data said people needed.</p>
     <p>I’m publishing the whole book here, chapter by chapter, in Korean with a short English summary for each.</p>
   </div>
 </div></section>
+<section class="ruled"><div class="wrap"><Reviews heading="h2" /></div></section>
 <section class="ruled"><div class="wrap">
   <h2>Contents</h2>
   <div class="toc">

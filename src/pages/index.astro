@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import WorkCard from '../components/WorkCard.astro';
+import Reviews from '../components/Reviews.astro';
+import book from '../data/book.json';
 import { getCollection } from 'astro:content';
 import projects from '../data/projects.json';
 import home from '../data/home.json';
@@ -97,8 +99,9 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 <section class="bookband"><div class="wrap">
   <a class="book" href={u('/book')}>
     <img class="bookphoto" src={u('/images/book.jpg')} alt="The book 『일의 진심』 held in two hands over grass" loading="lazy">
-    <div><span class="note">My book</span><h3>Team Leader’s Mistake Notes</h3><p>A 287-page business book I wrote and self-published in Korean in 2022: a team leader’s honest notes on performance, project management and growth. Now shared chapter by chapter.</p><span class="link">Open the book →</span></div>
+    <div><span class="note">My book</span><h3>Team Leader’s Mistake Notes</h3><p class="bsub">『일의 진심』 · {book.subtitle}</p><p>A 287-page business book I wrote and self-published in Korean in 2022: a team leader’s honest notes on performance, project management and growth. Now shared chapter by chapter.</p><span class="link">Open the book →</span></div>
   </a>
+  <Reviews />
 </div></section>
 
 <!-- 8. QUICK LINKS -->
@@ -234,6 +237,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 /* book */
 .bookband{border-top:1px solid var(--rule)}
 .book{display:grid;grid-template-columns:clamp(160px,22vw,320px) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.bsub{margin:6px 0 10px!important;font-size:15px;color:var(--mute)}
 .bookphoto{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
 .book h3{font-size:clamp(26px,3vw,36px);margin:4px 0 10px}.book p{margin:0 0 14px;color:var(--mute);max-width:38em}
 .book:hover h3{text-decoration:underline}

@@ -1,0 +1,30 @@
+---
+import book from '../data/book.json';
+const { heading = 'h3' } = Astro.props;
+const H = heading;
+---
+<div class="reviews">
+  <div class="rhead"><H class="rt">{book.reviewsTitle}</H><p class="rn">{book.reviewsNote}</p></div>
+  <div class="rgrid">
+    {book.reviews.map((r) => (
+      <figure class="rv">
+        <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote>“{r.quote}”</blockquote>
+        <figcaption>{r.who} · {r.date}</figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+<style>
+.reviews{margin-top:32px}
+.rhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:18px}
+.rt{font-size:clamp(22px,2.2vw,28px);font-weight:500;margin:0}
+.rn{margin:0;font-size:14px;color:var(--mute)}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.rv{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.stars{color:var(--acc);letter-spacing:2px;font-size:15px}
+.rv blockquote{margin:0;font-size:16px;line-height:1.5;flex:1}
+.rv figcaption{font-size:13px;color:var(--mute);padding-top:12px;border-top:1px solid var(--rule)}
+@media(max-width:1100px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.rgrid{grid-template-columns:1fr}}
+</style>

@@ -126,6 +126,22 @@ content:
           - { name: question, type: string }
           - { name: text, type: text }
           - { name: photo, type: image }
+  - name: book
+    label: Book & reader reviews
+    type: file
+    path: src/data/book.json
+    format: json
+    fields:
+      - { name: subtitle, type: string }
+      - { name: reviewsTitle, label: Reviews title, type: string }
+      - { name: reviewsNote, label: Note under the title, type: string }
+      - name: reviews
+        type: object
+        list: true
+        fields:
+          - { name: quote, type: text }
+          - { name: who, label: Reviewer (masked ID), type: string }
+          - { name: date, type: string }
   - name: bot
     label: Guide bot
     type: file
