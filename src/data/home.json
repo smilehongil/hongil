@@ -73,10 +73,60 @@
       },
       {
         "n": "2",
-        "label": "national awards for service design and social innovation"
+        "label": "national awards: Prime Minister’s Award (2018) and Minister’s Award (2019)"
       }
     ],
-    "dek": "How I like to work, what I’m good at, and a few numbers from the last eight years."
+    "dek": "How I like to work, what I’m good at, and a few numbers from the last eight years.",
+    "placesTitle": "Where I’ve learned and worked",
+    "places": [
+      {
+        "name": "Seoul National University of Science and Technology",
+        "what": "BA, Industrial Design",
+        "why": "One of Korea’s leading design schools"
+      },
+      {
+        "name": "MYSC",
+        "what": "Five years running acceleration programs",
+        "why": "One of Korea’s largest impact consultancies, about 100 people"
+      },
+      {
+        "name": "UBC Sauder School of Business",
+        "what": "MBA · VP Communications, MBA Society",
+        "why": "One of Canada’s top business schools"
+      },
+      {
+        "name": "Aalto University",
+        "what": "MBA exchange, Helsinki, 2026",
+        "why": "Home of Finland’s student startup scene and Slush"
+      }
+    ],
+    "partnersTitle": "Programs I ran with",
+    "partners": [
+      {
+        "name": "Hyundai Motor Group",
+        "what": "University social innovation program"
+      },
+      {
+        "name": "LG",
+        "what": "Green acceleration program"
+      },
+      {
+        "name": "Kakao",
+        "what": "Startup problem-definition program"
+      },
+      {
+        "name": "Hana Financial Group",
+        "what": "Nepal innovation project"
+      },
+      {
+        "name": "AVPN",
+        "what": "Global startup pitching conference"
+      },
+      {
+        "name": "Slush",
+        "what": "Meeting Area, Helsinki 2026"
+      }
+    ]
   },
   "friends": {
     "title": "A few words from MBA peers",

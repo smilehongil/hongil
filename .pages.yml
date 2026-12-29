@@ -75,6 +75,23 @@ content:
               - { name: title, type: string }
               - { name: proof, type: text }
               - { name: outcome, type: string }
+          - { name: placesTitle, label: Places label, type: string }
+          - name: places
+            label: Where I've learned and worked
+            type: object
+            list: true
+            fields:
+              - { name: name, type: string }
+              - { name: what, label: What I did there, type: string }
+              - { name: why, label: Why it matters (one line), type: string }
+          - { name: partnersTitle, label: Partners label, type: string }
+          - name: partners
+            label: Programs I ran with
+            type: object
+            list: true
+            fields:
+              - { name: name, type: string }
+              - { name: what, type: string }
           - name: stats
             label: Numbers
             type: object
