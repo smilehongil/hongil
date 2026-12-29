@@ -4,7 +4,9 @@
     "text": "I’m Hong, a service designer who builds programs for startup growth: five years running acceleration programs for social ventures, two years building products in my own business studio, and now an MBA at UBC.",
     "photo": "/images/profile.jpg",
     "photoAlt": "Hong smiling in front of mountains and pine trees",
-    "linkText": "See my trajectory"
+    "linkText": "See my trajectory",
+    "eyebrow": "Startup programs · Events · Communities",
+    "headline": "I build programs that help startups grow."
   },
   "writingTitle": "MBA Journey Notes",
   "projectsTitle": "Selected work",
@@ -23,8 +25,8 @@
     "Events"
   ],
   "more": {
-    "title": "A little more about me",
-    "principlesTitle": "How I work",
+    "title": "How I work",
+    "principlesTitle": "My principles",
     "principles": [
       {
         "strong": "Going into the field",
@@ -76,7 +78,7 @@
         "label": "national awards: Prime Minister’s Award (2018) and Minister’s Award (2019)"
       }
     ],
-    "dek": "How I like to work, what I’m good at, and a few numbers from the last eight years.",
+    "dek": "The principles I work by and the three things I’m best at.",
     "placesTitle": "Where I’ve learned and worked",
     "places": [
       {
@@ -225,5 +227,7 @@
     "AVPN pitching conference",
     "Drop-by Shop",
     "Modern Workers clients"
-  ]
+  ],
+  "backgroundTitle": "Where I’ve learned and worked",
+  "backgroundDek": "The schools, organizations and partners behind my work, in Korea, Canada and Finland."
 }

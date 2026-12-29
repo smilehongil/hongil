@@ -21,25 +21,39 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 ---
 <Base title="Hong’s Diary — Hong-il Kim" hideHello>
 
-<!-- 1. INTRO -->
-<section class="intro"><div class="wrap"><div class="intro-in">
-  <img class="photo" src={u(intro.photo)} alt={intro.photoAlt}>
-  <div>
-    <p class="hello">{intro.hello}</p>
-    <p class="itext">{intro.text}</p>
-    <p class="ilinks"><a class="link" href={u('/about')}>{intro.linkText || 'More about me'} →</a></p>
+<!-- 1. HERO -->
+<section class="hero"><div class="wrap">
+  <div class="hero-in">
+    <div class="htext">
+      <p class="eyebrow">{intro.eyebrow}</p>
+      <p class="hello">{intro.hello}</p>
+      <h1>{intro.headline}</h1>
+      <p class="itext">{intro.text}</p>
+      <div class="hcta">
+        <a class="btn primary" href={u('/about')}>{intro.linkText || 'See my trajectory'} →</a>
+        <a class="btn" href="#work">Selected work</a>
+        <a class="btn ghost" href="#footer">Say hello</a>
+      </div>
+    </div>
+    <img class="photo" src={u(intro.photo)} alt={intro.photoAlt}>
   </div>
-</div></div></section>
-
-<!-- 2. WRITING -->
-<section class="writing"><div class="wrap">
-  <div class="top"><div><h2>{home.writingTitle}{home.writingNote && <span class="h2note"> {home.writingNote}</span>}</h2>{home.writingDek && <p class="secdek">{home.writingDek}</p>}</div><a class="link" href={u('/log')}>All writing</a></div>
-  <div class="feed">{latest.map((p) => <PostCard post={p} />)}</div>
-  <a class="readmore" href={u('/log')}><span><b>Want to read more?</b><small>{posts.length} posts: essays, ecosystem visits and notes</small></span><span class="arrow" aria-hidden="true">→</span></a>
+  <div class="hstats">{more.stats.map((st) => <div><b>{st.n}</b><span>{st.label}</span></div>)}</div>
 </div></section>
 
-<!-- 3. PROJECTS -->
-<section class="projects"><div class="wrap">
+<!-- 2. BACKGROUND -->
+<section class="background"><div class="wrap">
+  <div class="secwrap"><h2>{home.backgroundTitle}</h2>{home.backgroundDek && <p class="secdek">{home.backgroundDek}</p>}</div>
+  <div class="cred">
+        <div class="places">{more.places.map((p) => <div>{p.logo && <img class="plogo" src={u(p.logo)} alt={`${p.name} logo`} loading="lazy">}<h3>{p.name}</h3><p class="pw">{p.what}</p><p class="py">{p.why}</p></div>)}</div>
+  </div>
+  <div class="cred">
+    <p class="note">{more.partnersTitle}</p>
+    <div class="partners">{more.partners.map((p) => <div>{p.logo ? <img class="tlogo" src={u(p.logo)} alt={p.name} loading="lazy"> : <b>{p.name}</b>}<span>{p.what}</span></div>)}</div>
+  </div>
+</div></section>
+
+<!-- 3. SELECTED WORK -->
+<section class="projects" id="work"><div class="wrap">
   <div class="top"><div><h2>{home.projectsTitle}</h2>{home.projectsDek && <p class="secdek">{home.projectsDek}</p>}</div>
     <div class="arrows"><button type="button" data-rail="workRail" data-dir="-1" aria-label="Previous projects">←</button><button type="button" data-rail="workRail" data-dir="1" aria-label="Next projects">→</button></div>
   </div>
@@ -47,14 +61,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 <div class="rail" id="workRail" aria-label="Projects">{work.map((c) => <div class="slot"><WorkCard c={c} compact /></div>)}<a class="slot all" href={u('/projects')}><span>All projects →</span></a></div>
 </section>
 
-<!-- 4. SKILLS -->
-<section class="topics"><div class="wrap">
-  {home.skills.map((g) => (
-    <div class="sgroup"><p class="sglabel">{g.group}</p><div class="tpills">{g.items.map((t) => <span>{t}</span>)}</div></div>
-  ))}
-</div></section>
-
-<!-- 5. MORE ABOUT ME -->
+<!-- 4. HOW I WORK -->
 <section id="more" class="more"><div class="wrap">
   <div class="top"><div><h2>{more.title}</h2>{more.dek && <p class="secdek">{more.dek}</p>}</div><a class="link" href={u('/about')}>Read my story</a></div>
   <div class="how">
@@ -70,18 +77,16 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
       ))}
     </div>
   </div>
-  <div class="cred">
-    <p class="note">{more.placesTitle}</p>
-    <div class="places">{more.places.map((p) => <div>{p.logo && <img class="plogo" src={u(p.logo)} alt={`${p.name} logo`} loading="lazy">}<h3>{p.name}</h3><p class="pw">{p.what}</p><p class="py">{p.why}</p></div>)}</div>
-  </div>
-  <div class="cred">
-    <p class="note">{more.partnersTitle}</p>
-    <div class="partners">{more.partners.map((p) => <div>{p.logo ? <img class="tlogo" src={u(p.logo)} alt={p.name} loading="lazy"> : <b>{p.name}</b>}<span>{p.what}</span></div>)}</div>
-  </div>
-  <div class="stats">{more.stats.map((s) => <div><b>{s.n}</b><span>{s.label}</span></div>)}</div>
 </div></section>
 
-<!-- 6. FRIENDS -->
+<!-- 5. SKILLS -->
+<section class="topics"><div class="wrap">
+  {home.skills.map((g) => (
+    <div class="sgroup"><p class="sglabel">{g.group}</p><div class="tpills">{g.items.map((t) => <span>{t}</span>)}</div></div>
+  ))}
+</div></section>
+
+<!-- 6. MBA PEERS -->
 <section class="friends"><div class="wrap">
   <div class="secwrap"><h2>{friends.title}</h2>{friends.dek && <p class="secdek">{friends.dek}</p>}</div>
   <div class="quotes">
@@ -104,7 +109,14 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
   <Reviews />
 </div></section>
 
-<!-- 8. QUICK LINKS -->
+<!-- 8. MBA JOURNEY NOTES -->
+<section class="writing"><div class="wrap">
+  <div class="top"><div><h2>{home.writingTitle}{home.writingNote && <span class="h2note"> {home.writingNote}</span>}</h2>{home.writingDek && <p class="secdek">{home.writingDek}</p>}</div><a class="link" href={u('/log')}>All writing</a></div>
+  <div class="feed">{latest.map((p) => <PostCard post={p} />)}</div>
+  <a class="readmore" href={u('/log')}><span><b>Want to read more?</b><small>{posts.length} posts: essays, ecosystem visits and notes</small></span><span class="arrow" aria-hidden="true">→</span></a>
+</div></section>
+
+<!-- 9. QUICK LINKS -->
 <section class="quick"><div class="wrap">
   <nav class="qlist" aria-label="Explore the site">
     <a href={u('/log')}><span class="qn">01</span><b>Writing</b><span class="qd">Essays, ecosystem visits and notes</span><span class="qa" aria-hidden="true">→</span></a>
@@ -139,15 +151,28 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 .secwrap{margin-bottom:40px}.secwrap h2{margin:0}
 .top{align-items:flex-end}
 .h2note{font-size:.45em;font-weight:400;color:var(--mute);letter-spacing:0;white-space:nowrap}
-/* intro */
-.intro{background:var(--ink);color:var(--bg);padding-block:clamp(20px,2.6vw,32px)}
-.intro-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center;max-width:1280px}
-.photo{width:clamp(88px,9vw,116px);aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:50%;transform:scaleX(-1);display:block}
-.hello{font-size:clamp(20px,2.2vw,26px);font-weight:500;margin:0 0 6px;letter-spacing:-.015em}
-.itext{font-size:clamp(15px,1.4vw,17px);line-height:1.55;opacity:.82;margin:0 0 10px;max-width:62em}
-.ilinks{margin:0;font-size:14px}
-.ilinks .link{border-color:var(--acc)}
-@media(max-width:560px){.intro-in{align-items:start}.photo{width:76px}}
+/* hero */
+.hero{background:var(--ink);color:var(--bg);padding-block:clamp(56px,7vw,104px) clamp(40px,5vw,64px)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,80px);align-items:center}
+.eyebrow{margin:0 0 18px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--acc)}
+.hello{margin:0 0 10px;font-size:clamp(18px,1.6vw,21px);opacity:.8}
+.hero h1{font-size:clamp(40px,5.6vw,76px);line-height:1.02;letter-spacing:-.03em;margin:0 0 22px;max-width:14em}
+.itext{font-size:clamp(17px,1.5vw,20px);line-height:1.55;opacity:.85;margin:0 0 30px;max-width:40em}
+.hcta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;border:1px solid rgba(247,243,232,.5);border-radius:999px;padding:12px 22px;font-size:15px;font-weight:600;transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#111}
+.btn.primary:hover{background:var(--bg);border-color:var(--bg)}
+.btn.ghost{border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding-inline:8px}
+.btn.ghost:hover{background:transparent;color:var(--acc)}
+.photo{width:clamp(180px,22vw,320px);aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:50%;transform:scaleX(-1);display:block}
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,6vw,80px);border-top:1px solid rgba(247,243,232,.25)}
+.hstats div{padding:22px 18px 0 0}
+.hstats div+div{padding-left:18px;border-left:1px solid rgba(247,243,232,.15)}
+.hstats b{display:block;font-size:clamp(32px,3.6vw,48px);font-weight:500;color:var(--acc);line-height:1;margin-bottom:10px}
+.hstats span{display:block;font-size:15px;line-height:1.4;opacity:.75}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr}.photo{order:-1;width:140px}.hstats{grid-template-columns:repeat(2,minmax(0,1fr))}.hstats div:nth-child(3){padding-left:0;border-left:0}}
+.background{padding-bottom:clamp(24px,3vw,40px)}
 /* writing */
 .feed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:52px 24px}
 @media(max-width:1100px){.feed{grid-template-columns:repeat(3,minmax(0,1fr))}}
