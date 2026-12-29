@@ -11,7 +11,9 @@ const latest = posts.slice(0, 9);
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const count = (t: string) => posts.filter((p) => p.data.category === t || p.data.tags.includes(t)).length;
 const topics = home.topics.map((t) => [t, count(t)] as const).filter(([, n]) => n > 0);
-const work = [...projects.research, ...projects.programs, ...projects.products];
+const all = [...projects.research, ...projects.programs, ...projects.products];
+const order = home.featuredOrder ?? [];
+const work = all.filter((c) => c.featured).sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
 const { intro, more, friends } = home;
 const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
 ---

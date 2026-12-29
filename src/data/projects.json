@@ -12,7 +12,8 @@
       "challenge": "How do startup support programs in Canada attract strong founders?",
       "action": "Interviewed 11 people at five venture support organizations: a university incubator, a global accelerator, a growth-stage program, a startup competition and an innovation hub.",
       "result": "18 insights in an interactive report, with an AI kit programs can use on themselves",
-      "link": "/log/2026-12-16-the-real-product-is-access"
+      "link": "/log/2026-12-16-the-real-product-is-access",
+      "featured": true
     }
   ],
   "programs": [
@@ -27,7 +28,8 @@
       "date": "2017–2022",
       "challenge": "",
       "action": "Owned the full program cycle: proposals, promotion, sourcing startups, bringing in mentors, investors and government partners, operations, KPIs, budgets and reporting.",
-      "result": "30-startup portfolio raised ~$12M CAD"
+      "result": "30-startup portfolio raised ~$12M CAD",
+      "featured": true
     },
     {
       "name": "HSC university program",
@@ -40,7 +42,8 @@
       "date": "Last 3 years of the program",
       "challenge": "",
       "action": "Joined the university social innovation program as a participant, then ran it for its last three years.",
-      "result": "Alumni went on to found and join startups"
+      "result": "Alumni went on to found and join startups",
+      "featured": false
     },
     {
       "name": "AVPN pitching conference",
@@ -53,7 +56,8 @@
       "date": "",
       "challenge": "",
       "action": "Led a mixed team to plan and run a global startup pitching conference end to end.",
-      "result": "Delivered end to end"
+      "result": "Delivered end to end",
+      "featured": true
     },
     {
       "name": "Slush 2026 Meeting Area",
@@ -66,7 +70,8 @@
       "date": "Nov 2026",
       "challenge": "",
       "action": "Recruited and led the volunteers running the Meeting Area, where founders and investors meet.",
-      "result": "50,000 founder–investor meetings facilitated"
+      "result": "50,000 founder–investor meetings facilitated",
+      "featured": true
     },
     {
       "name": "Venture creation workshops",
@@ -79,7 +84,8 @@
       "date": "2017–2022",
       "challenge": "",
       "action": "Ran workshops on design thinking, customer discovery, lean startup and business modelling.",
-      "result": "100+ sessions, one for 3,000 participants"
+      "result": "100+ sessions, one for 3,000 participants",
+      "featured": false
     }
   ],
   "products": [
@@ -95,7 +101,8 @@
       "link": "/log/smallest-test-1-drop-by-shop",
       "challenge": "Could a Finnish shelf-rental second-hand shop work in Seoul, with no time or budget to build a shop?",
       "action": "Tested the riskiest assumption first with a landing page, a survey and a pop-up in a shared office.",
-      "result": "38 interested, 10 sellers invited, real sales in ~10 days for ₩50,000"
+      "result": "38 interested, 10 sellers invited, real sales in ~10 days for ₩50,000",
+      "featured": true
     },
     {
       "name": "Solve-it toolkit",
@@ -108,7 +115,8 @@
       "date": "2021",
       "challenge": "",
       "action": "Built a card-based toolkit that takes teams from defining a problem to validating a business idea, and ran pre-sales before producing it.",
-      "result": "~100 pre-purchasers before development"
+      "result": "~100 pre-purchasers before development",
+      "featured": false
     },
     {
       "name": "Modern Workers clients",
@@ -121,7 +129,8 @@
       "date": "2023–2025",
       "challenge": "",
       "action": "Needs finding, rapid prototyping, MVP tests and IR decks for an upcycling startup, an incubator’s education product and a hybrid exhibition model.",
-      "result": "$170k CAD raised across three clients"
+      "result": "$170k CAD raised across three clients",
+      "featured": true
     },
     {
       "name": "Korean Red Cross",
@@ -134,7 +143,8 @@
       "date": "",
       "challenge": "",
       "action": "Took the project from problem definition through product development and several rounds of MVP testing.",
-      "result": "A produced prototype"
+      "result": "A produced prototype",
+      "featured": false
     },
     {
       "name": "Home-viewing reports",
@@ -148,7 +158,8 @@
       "link": "/log/2026-03-25-startup-competition",
       "challenge": "International students often sign Vancouver leases without ever seeing the place.",
       "action": "Modelled a service where gig workers visit and report on a home for about $30, through interviews and rough prototypes.",
-      "result": "Top 3 in class; reached the final of a ~50-team startup competition"
+      "result": "Top 3 in class; reached the final of a ~50-team startup competition",
+      "featured": true
     }
   ]
 }

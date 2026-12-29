@@ -7,7 +7,7 @@
     "linkText": "See my trajectory"
   },
   "writingTitle": "MBA Journey Notes",
-  "projectsTitle": "Projects",
+  "projectsTitle": "Selected work",
   "topics": [
     "Essays",
     "Ecosystem",
@@ -127,7 +127,7 @@
   },
   "writingNote": "",
   "writingDek": "At the moment, I’m documenting my MBA journey: notes on courses, projects and my exchange term in Helsinki.",
-  "projectsDek": "Programs I designed and ran, and products I built and tested, each with what came of it.",
+  "projectsDek": "Seven projects from my MBA and my work before it, each with what came of it.",
   "skills": [
     {
       "group": "Running programs",
@@ -156,5 +156,14 @@
         "Fundraising"
       ]
     }
+  ],
+  "featuredOrder": [
+    "The Real Product Is Access",
+    "Home-viewing reports",
+    "Slush 2026 Meeting Area",
+    "NEST accelerator",
+    "AVPN pitching conference",
+    "Drop-by Shop",
+    "Modern Workers clients"
   ]
 }
