@@ -137,6 +137,7 @@ content:
           - { name: role, type: string }
           - { name: team, label: Team size, type: string }
           - { name: date, type: string }
+          - { name: summary, label: "Short description for the home card (optional; uses Action if empty)", type: text }
           - { name: challenge, type: text }
           - { name: action, type: text }
           - { name: result, type: text }

@@ -40,7 +40,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
     <div class="arrows"><button type="button" data-rail="workRail" data-dir="-1" aria-label="Previous projects">←</button><button type="button" data-rail="workRail" data-dir="1" aria-label="Next projects">→</button></div>
   </div>
 </div>
-<div class="rail" id="workRail" tabindex="0" aria-label="Projects">{work.map((c) => <div class="slot"><WorkCard c={c} compact /></div>)}<a class="slot all" href={u('/projects')}><span>All projects →</span></a></div>
+<div class="rail" id="workRail" aria-label="Projects">{work.map((c) => <div class="slot"><WorkCard c={c} compact /></div>)}<a class="slot all" href={u('/projects')}><span>All projects →</span></a></div>
 </section>
 
 <!-- 4. TOPICS -->
@@ -101,11 +101,20 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 
 <script>
 {
-  document.querySelectorAll('[data-rail]').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-rail]').forEach((b) => {
     const rail = document.getElementById(b.dataset.rail);
-    const w = (rail.querySelector('.slot')?.getBoundingClientRect().width ?? 300) + 22;
-    rail.scrollBy({ left: w * +b.dataset.dir, behavior: 'smooth' });
-  }));
+    const sync = () => {
+      const max = rail.scrollWidth - rail.clientWidth - 2;
+      document.querySelectorAll(`[data-rail="${b.dataset.rail}"]`).forEach((x) => { x.disabled = +x.dataset.dir < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= max; });
+    };
+    rail.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+    b.addEventListener('click', () => {
+      const w = (rail.querySelector('.slot')?.getBoundingClientRect().width ?? 300) + 22;
+      rail.scrollBy({ left: w * +b.dataset.dir, behavior: 'smooth' });
+    });
+  });
 }
 </script>
 
@@ -139,7 +148,8 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 .arrows{display:flex;gap:8px}
 .arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
 .arrows button:hover{background:var(--ink);color:var(--bg)}
-.rail{--edge:max(max(3vw,16px),calc((100vw - 1240px)/2 + max(3vw,16px)));display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--edge) 12px;scroll-padding-inline:var(--edge);scrollbar-width:thin}
+.rail{--edge:max(max(3vw,16px),calc((100vw - 1240px)/2 + max(3vw,16px)));display:flex;gap:22px;overflow-x:hidden;overscroll-behavior-x:none;scroll-snap-type:x mandatory;padding:4px var(--edge) 12px;scroll-padding-inline:var(--edge)}
+.arrows button:disabled{opacity:.3;cursor:default;background:transparent;color:var(--ink)}
 .rail .slot{flex:0 0 min(82vw,340px);scroll-snap-align:start;min-width:0;display:flex}
 .rail .slot > :global(*){width:100%}
 .rail .all{display:grid;place-items:center;border:1px dashed var(--ink);border-radius:14px;font-weight:600;font-size:20px;min-height:200px}
