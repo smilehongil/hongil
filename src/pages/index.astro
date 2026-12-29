@@ -7,7 +7,7 @@ import projects from '../data/projects.json';
 import home from '../data/home.json';
 import { u } from '../lib/u';
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const latest = posts.slice(0, 9);
+const latest = posts.slice(0, 8);
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const count = (t: string) => posts.filter((p) => p.data.category === t || p.data.tags.includes(t)).length;
 const topics = home.topics.map((t) => [t, count(t)] as const).filter(([, n]) => n > 0);
@@ -137,7 +137,8 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 .ilinks .link{border-color:var(--acc)}
 @media(max-width:560px){.intro-in{align-items:start}.photo{width:76px}}
 /* writing */
-.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 28px}
+.feed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:52px 24px}
+@media(max-width:1100px){.feed{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.feed{grid-template-columns:1fr}}
 .readmore{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:56px;padding:26px 30px;background:var(--ink);color:var(--bg);border-radius:16px;transition:background .15s}
