@@ -23,7 +23,7 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
   <div>
     <p class="hello">{intro.hello}</p>
     <p class="itext">{intro.text}</p>
-    <p class="ilinks"><a class="link" href={u('/about')}>More about me</a></p>
+    <p class="ilinks"><a class="link" href={u('/about')}>{intro.linkText || 'More about me'} →</a></p>
   </div>
 </div></div></section>
 
@@ -43,9 +43,11 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 <div class="rail" id="workRail" aria-label="Projects">{work.map((c) => <div class="slot"><WorkCard c={c} compact /></div>)}<a class="slot all" href={u('/projects')}><span>All projects →</span></a></div>
 </section>
 
-<!-- 4. TOPICS -->
+<!-- 4. SKILLS -->
 <section class="topics"><div class="wrap">
-  <div class="tpills">{topics.map(([t, n]) => <a href={u(`/log#t-${slug(t)}`)}>{t}<sup>{n}</sup></a>)}</div>
+  {home.skills.map((g) => (
+    <div class="sgroup"><p class="sglabel">{g.group}</p><div class="tpills">{g.items.map((t) => <span>{t}</span>)}</div></div>
+  ))}
 </div></section>
 
 <!-- 5. MORE ABOUT ME -->
@@ -136,12 +138,12 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 .feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 22px}
 @media(max-width:900px){.feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.feed{grid-template-columns:1fr}}
-.readmore{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:44px;padding:22px 26px;border:1px solid var(--ink);border-radius:16px;transition:background .15s,color .15s}
+.readmore{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:44px;padding:22px 26px;background:var(--ink);color:var(--bg);border-radius:16px;transition:background .15s}
 .readmore b{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:500}
-.readmore small{font-size:15px;color:var(--mute)}
-.readmore .arrow{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:22px;flex:none;transition:transform .15s}
-.readmore:hover{background:var(--ink);color:var(--bg)}
-.readmore:hover small{color:var(--bg);opacity:.75}
+.readmore small{font-size:15px;color:var(--bg);opacity:.7}
+.readmore .arrow{width:52px;height:52px;border-radius:50%;background:var(--acc);color:#111;display:grid;place-items:center;font-size:22px;flex:none;transition:transform .15s}
+.readmore:hover{background:#000}
+.readmore:hover .arrow{transform:translateX(4px)}
 .readmore:hover .arrow{background:var(--acc);color:#111;transform:translateX(4px)}
 /* projects */
 .projects{border-top:1px solid var(--rule)}
@@ -158,7 +160,9 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 .topics{background:var(--ink);color:var(--bg)}
 .topics h2{margin-bottom:24px}
 .tpills{display:flex;flex-wrap:wrap;gap:10px}
-.tpills a{border:1.5px solid var(--bg);border-radius:999px;padding:8px 18px;font-size:clamp(18px,2.2vw,26px);font-weight:500;transition:background .15s,color .15s}
+.sgroup+.sgroup{margin-top:28px}
+.sglabel{margin:0 0 12px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
+.tpills span,.tpills a{border:1.5px solid var(--bg);border-radius:999px;padding:8px 18px;font-size:clamp(18px,2.2vw,26px);font-weight:500;transition:background .15s,color .15s}
 .tpills a:hover{background:var(--acc);border-color:var(--acc);color:#111}
 .tpills sup{font-size:.5em;margin-left:4px;opacity:.6}
 /* more */

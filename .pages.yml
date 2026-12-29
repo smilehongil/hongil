@@ -37,6 +37,7 @@ content:
         fields:
           - { name: hello, label: Greeting, type: string }
           - { name: text, label: Intro text, type: text }
+          - { name: linkText, label: Link text to About page, type: string }
           - { name: photo, label: Photo, type: image }
           - { name: photoAlt, label: Photo description, type: string }
       - { name: writingTitle, label: Writing section title, type: string }
@@ -44,7 +45,14 @@ content:
       - { name: writingDek, label: One line under the writing title, type: text }
       - { name: projectsTitle, label: Projects section title, type: string }
       - { name: projectsDek, label: One line under the projects title, type: text }
-      - { name: topics, label: "Topic keywords (must match post tags or categories)", type: string, list: true }
+      - { name: topics, label: "Topic keywords (not shown on home right now)", type: string, list: true }
+      - name: skills
+        label: Skills band
+        type: object
+        list: true
+        fields:
+          - { name: group, label: Group label, type: string }
+          - { name: items, label: Skills, type: string, list: true }
       - name: more
         label: A little more about me
         type: object

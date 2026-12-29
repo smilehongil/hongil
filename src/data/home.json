@@ -1,9 +1,10 @@
 {
   "intro": {
-    "hello": "Hello! I’m Hong.",
-    "text": "Industrial designer turned startup program builder. I spent five years running acceleration programs for social ventures in Seoul and two years building products in my own business studio. Now I’m doing my MBA at UBC in Vancouver, and here I write down what I learn along the way.",
+    "hello": "Hello! Welcome to my page!",
+    "text": "I’m Hong, a service designer who builds programs for startup growth: five years running acceleration programs for social ventures, two years building products in my own business studio, and now an MBA at UBC.",
     "photo": "/images/profile.jpg",
-    "photoAlt": "Hong smiling in front of mountains and pine trees"
+    "photoAlt": "Hong smiling in front of mountains and pine trees",
+    "linkText": "See my trajectory"
   },
   "writingTitle": "MBA Journey Notes",
   "projectsTitle": "Projects",
@@ -124,7 +125,39 @@
     "email": "smile.hongil@gmail.com",
     "blog": "https://blog.naver.com/kenswood"
   },
-  "writingNote": "at the moment",
-  "writingDek": "What I’m seeing, learning and testing as an MBA student in Vancouver and an exchange student in Helsinki.",
-  "projectsDek": "Programs I designed and ran, and products I built and tested, each with what came of it."
+  "writingNote": "",
+  "writingDek": "At the moment, I’m documenting my MBA journey: notes on courses, projects and my exchange term in Helsinki.",
+  "projectsDek": "Programs I designed and ran, and products I built and tested, each with what came of it.",
+  "skills": [
+    {
+      "group": "Running programs",
+      "items": [
+        "Program Design",
+        "Project Management",
+        "Event Operations",
+        "Startup Sourcing",
+        "Stakeholder Engagement",
+        "Mentor & Investor Relations",
+        "Budgeting & Reporting",
+        "Proposals"
+      ]
+    },
+    {
+      "group": "Building products",
+      "items": [
+        "Customer Discovery",
+        "MVP Validation",
+        "Product & Service Design",
+        "Facilitation"
+      ]
+    },
+    {
+      "group": "Working with people",
+      "items": [
+        "Clear Communication",
+        "Inclusive Teamwork",
+        "Team Leadership"
+      ]
+    }
+  ]
 }
