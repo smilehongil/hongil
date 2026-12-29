@@ -12,7 +12,7 @@ const parts = [
 ---
 <Base title="Team Leader’s Mistake Notes — Hong-il Kim" description="『일의 진심』, a business book by Hong-il Kim, published chapter by chapter.">
 <section><div class="wrap book">
-  <div class="cover" aria-hidden="true"><b>일의<br>진심</b><span>Hong-il Kim · Team Leader’s Mistake Notes</span></div>
+  <img class="cover" src={u('/images/book.jpg')} alt="The book 『일의 진심』 held in two hands over grass">
   <div>
     <div class="pills"><span class="pill">Book</span><span class="pill">2022</span></div>
     <h1>Team Leader’s Mistake Notes</h1>
@@ -30,9 +30,7 @@ const parts = [
 </Base>
 <style>
 .book{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.cover{aspect-ratio:2/3;background:#ffd84d;color:#111;border-radius:4px 10px 10px 4px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 10px 0 0 rgba(0,0,0,.08),0 18px 30px -18px rgba(0,0,0,.45);transform:rotate(-3deg)}
-.cover b{font:700 clamp(44px,6vw,60px)/1.05 "Noto Sans KR",sans-serif;letter-spacing:-.04em}
-.cover span{font-size:14px;font-weight:600}
+.cover{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
 h1{font-size:clamp(38px,5.4vw,60px);margin:6px 0 10px}
 .book p{max-width:36em;font-size:18px}
 .ruled{border-top:1px solid var(--rule)}
