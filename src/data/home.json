@@ -205,6 +205,18 @@
         "Go-to-Market",
         "Fundraising"
       ]
+    },
+    {
+      "group": "Building with AI",
+      "items": [
+        "Claude Code",
+        "AI Prototyping",
+        "Web Launch",
+        "Data Gathering",
+        "Interview Synthesis",
+        "Analytics & Tracking",
+        "Workflow Automation"
+      ]
     }
   ],
   "featuredOrder": [
