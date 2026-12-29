@@ -84,6 +84,7 @@ content:
               - { name: name, type: string }
               - { name: what, label: What I did there, type: string }
               - { name: why, label: Why it matters (one line), type: string }
+              - { name: logo, type: image }
           - { name: partnersTitle, label: Partners label, type: string }
           - name: partners
             label: Programs I ran with
@@ -92,6 +93,7 @@ content:
             fields:
               - { name: name, type: string }
               - { name: what, type: string }
+              - { name: logo, type: image }
           - name: stats
             label: Numbers
             type: object

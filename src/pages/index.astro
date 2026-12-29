@@ -72,11 +72,11 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
   </div>
   <div class="cred">
     <p class="note">{more.placesTitle}</p>
-    <div class="places">{more.places.map((p) => <div><h3>{p.name}</h3><p class="pw">{p.what}</p><p class="py">{p.why}</p></div>)}</div>
+    <div class="places">{more.places.map((p) => <div>{p.logo && <img class="plogo" src={u(p.logo)} alt={`${p.name} logo`} loading="lazy">}<h3>{p.name}</h3><p class="pw">{p.what}</p><p class="py">{p.why}</p></div>)}</div>
   </div>
   <div class="cred">
     <p class="note">{more.partnersTitle}</p>
-    <div class="partners">{more.partners.map((p) => <div><b>{p.name}</b><span>{p.what}</span></div>)}</div>
+    <div class="partners">{more.partners.map((p) => <div>{p.logo ? <img class="tlogo" src={u(p.logo)} alt={p.name} loading="lazy"> : <b>{p.name}</b>}<span>{p.what}</span></div>)}</div>
   </div>
   <div class="stats">{more.stats.map((s) => <div><b>{s.n}</b><span>{s.label}</span></div>)}</div>
 </div></section>
@@ -204,11 +204,13 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 .places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
 .places div{padding:20px 20px 4px 0}
 .places div+div{padding-left:20px;border-left:1px solid var(--rule)}
+.plogo{display:block;height:44px;width:auto;max-width:170px;object-fit:contain;object-position:left center;margin-bottom:16px;opacity:.9}
 .places h3{font-size:clamp(18px,1.6vw,21px);line-height:1.25;margin:0 0 8px}
 .places .pw{margin:0;font-size:15px;line-height:1.4}
 .places .py{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--mute)}
 .partners{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.partners div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.partners div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.tlogo{display:block;height:34px;width:auto;max-width:100%;object-fit:contain;object-position:left center;opacity:.9}
 .partners b{display:block;font-size:17px;font-weight:600;line-height:1.2;margin-bottom:6px}
 .partners span{display:block;font-size:13px;line-height:1.35;color:var(--mute)}
 @media(max-width:1000px){.places{grid-template-columns:repeat(2,minmax(0,1fr))}.places div:nth-child(3){padding-left:0;border-left:0}.partners{grid-template-columns:repeat(3,minmax(0,1fr))}}

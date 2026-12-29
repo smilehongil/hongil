@@ -82,49 +82,59 @@
       {
         "name": "Seoul National University of Science and Technology",
         "what": "BA, Industrial Design",
-        "why": "One of Korea’s leading design schools"
+        "why": "One of Korea’s leading design schools",
+        "logo": "/images/logos/seoultech.png"
       },
       {
         "name": "MYSC",
         "what": "Five years running acceleration programs",
-        "why": "One of Korea’s largest impact consultancies, about 100 people"
+        "why": "One of Korea’s largest impact consultancies, about 100 people",
+        "logo": "/images/logos/mysc.png"
       },
       {
         "name": "UBC Sauder School of Business",
         "what": "MBA · VP Communications, MBA Society",
-        "why": "One of Canada’s top business schools"
+        "why": "One of Canada’s top business schools",
+        "logo": "/images/logos/ubc.png"
       },
       {
         "name": "Aalto University",
         "what": "MBA exchange, Helsinki, 2026",
-        "why": "Home of Finland’s student startup scene and Slush"
+        "why": "Home of Finland’s student startup scene and Slush",
+        "logo": "/images/logos/aalto.png"
       }
     ],
     "partnersTitle": "Programs I ran with",
     "partners": [
       {
         "name": "Hyundai Motor Group",
-        "what": "University social innovation program"
+        "what": "University social innovation program",
+        "logo": "/images/logos/hyundai.png"
       },
       {
         "name": "LG",
-        "what": "Green acceleration program"
+        "what": "Green acceleration program",
+        "logo": "/images/logos/lg.png"
       },
       {
         "name": "Kakao",
-        "what": "Startup problem-definition program"
+        "what": "Startup problem-definition program",
+        "logo": "/images/logos/kakao.png"
       },
       {
         "name": "Hana Financial Group",
-        "what": "Nepal innovation project"
+        "what": "Nepal innovation project",
+        "logo": "/images/logos/hana.png"
       },
       {
         "name": "AVPN",
-        "what": "Global startup pitching conference"
+        "what": "Global startup pitching conference",
+        "logo": "/images/logos/avpn.png"
       },
       {
         "name": "Slush",
-        "what": "Meeting Area, Helsinki 2026"
+        "what": "Meeting Area, Helsinki 2026",
+        "logo": "/images/logos/slush.png"
       }
     ]
   },
